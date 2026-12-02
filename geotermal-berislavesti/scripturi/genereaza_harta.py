@@ -82,7 +82,18 @@ def main():
     dom[(dem_s > 900) & (LON < 24.37)] = "cristalin"
     f_dom = np.vectorize(F_DOMENIU.get)(dom).astype(float)
 
-    idx = p_dist * f_dom
+    # 3) modificator din lineamente (fracturare ⇒ permeabilitate posibil mai mare), ±15%
+    lin_path = os.path.join(DATE, "lineamente.geojson")
+    lin = [shape(f["geometry"]) for f in load("lineamente.geojson")] if os.path.exists(lin_path) else []
+    if lin:
+        from rasterio.features import rasterize
+        burn = rasterize([(l, 1) for l in lin], out_shape=dem.shape, transform=tr, all_touched=True).astype(float)
+        dens = ndimage.uniform_filter(burn, size=35)
+        dn = np.clip(dens / np.percentile(dens[dens > 0], 95), 0, 1)
+        f_lin = 0.85 + 0.30 * dn
+    else:
+        f_lin = 1.0
+    idx = p_dist * f_dom * f_lin
     bounds = [0, 0.12, 0.25, 0.40, 1.0]
     labels = ["Foarte scăzută", "Scăzută", "Moderată", "Moderat–ridicată"]
     cmap = ListedColormap(["#d9d9d9", "#fdd49e", "#fc8d59", "#b30000"])
@@ -152,8 +163,11 @@ def main():
     fig, axs = plt.subplots(1, 2, figsize=(17, 7.6), constrained_layout=True)
     # Panou A
     ax = axs[0]
-    base(ax, "A. Geotermal de adâncime (apă termală, ~2,5–3,5 km)\nFavorabilitate relativă – indice calitativ")
+    base(ax, "A. Geotermal de adâncime (apă termală, ~2,5–3,5 km)\nFavorabilitate relativă – indice calitativ (distanță × domeniu × fracturare)")
     ax.imshow(np.ma.masked_where(False, idx), extent=ext, cmap=cmap, norm=norm, alpha=0.45, zorder=1)
+    for l in lin:
+        if l.length > 0.009:  # doar lineamentele mai lungi de ~0,9 km
+            ax.plot(*l.xy, color="#5a0070", lw=0.5, alpha=0.7, zorder=2)
     ax.contour(LON, LAT, d, levels=[3, 6, 9, 12], colors="#7a0000", linewidths=0.6, linestyles=":")
     for lv in [6, 9, 12]:
         j = np.argmin(np.abs(d[ny // 2 + 60, :] - lv))
@@ -163,6 +177,7 @@ def main():
                  label="Foraje geotermale Cozia–Căciulata–Călimănești\n(92–95 °C, >3000 m; poziție aproximativă)"),
           Line2D([], [], marker="v", ls="", mfc="#00bcd4", mec="k", label="Izvoare cartate în OpenStreetMap"),
           Line2D([], [], color="#7a0000", ls=":", label="Distanța față de forajele dovedite"),
+          Line2D([], [], color="#5a0070", lw=1, label="Lineamente >0,9 km (DEM; fracturi posibile)"),
           Line2D([], [], color="black", lw=2, label="Limita comunei Berislăvești")]
     ax.legend(handles=h, loc="lower right", fontsize=7.5, framealpha=0.9)
 
@@ -182,7 +197,7 @@ def main():
                  fontsize=14, fontweight="bold")
     fig.text(0.01, 0.003,
              "Relief: Copernicus DEM GLO-30 (© DLR & Airbus, programul Copernicus). Limite, localități, ape: Overture Maps 2026-11-18 / © OpenStreetMap (ODbL). "
-             "Date foraje: Rosca et al. (2010), Antics & Rosca (2003), Lipan & Dimitriu (2022). "
+             "Lineamente: analiză proprie DEM. Date foraje: Rosca et al. (2010), Antics & Rosca (2003), Lipan & Dimitriu (2022).\n"
              "Domeniile geologice sunt SCHEMATICE (deduse din relief). Hartă orientativă – NU înlocuiește prospecțiunea geologică/geofizică.",
              fontsize=7, style="italic")
     os.makedirs(OUT, exist_ok=True)

@@ -1,0 +1,54 @@
+{
+ "NDVI (vegetație)": {
+  "mediana": 0.868,
+  "p10": 0.577,
+  "p90": 0.906,
+  "sezon": "vara"
+ },
+ "NDMI (umiditate vegetație/sol)": {
+  "mediana": 0.274,
+  "p10": 0.016,
+  "p90": 0.376,
+  "sezon": "vara"
+ },
+ "NDWI McFeeters (apă de suprafață)": {
+  "mediana": -0.781,
+  "p10": -0.832,
+  "p90": -0.594,
+  "sezon": "vara"
+ },
+ "BSI (sol nud / rocă)": {
+  "mediana": 0.1,
+  "p10": -0.036,
+  "p90": 0.199,
+  "sezon": "fără frunze"
+ },
+ "Oxizi de fier (B4/B2)": {
+  "mediana": 3.043,
+  "p10": 2.008,
+  "p90": 5.99,
+  "sezon": "fără frunze"
+ },
+ "Fier feros (B12/B8 + B3/B4)": {
+  "mediana": 1.382,
+  "p10": 1.019,
+  "p90": 1.628,
+  "sezon": "fără frunze"
+ },
+ "Argile / hidroxil (B11/B12)": {
+  "mediana": 1.639,
+  "p10": 1.523,
+  "p90": 1.816,
+  "sezon": "fără frunze"
+ },
+ "lineamente": {
+  "numar_total_zona": 1136,
+  "numar_in_comuna": 231,
+  "lungime_totala_in_comuna_km": 199.6,
+  "densitate_medie_comuna_km_km2": 3.35,
+  "directie_dominanta_grd": "130–140"
+ },
+ "anomalii_alterare_comuna_ha": 0.7,
+ "sol_nud_fara_frunze_comuna_pct": 1.8,
+ "padure_vara_ndvi_gt_0_6_pct": 88.3
+}

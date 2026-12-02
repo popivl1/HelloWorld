@@ -10,9 +10,9 @@
     13.2
   ],
   "clase_adanc_km2": {
-    "Foarte scăzută": 20.1,
-    "Scăzută": 26.9,
-    "Moderată": 19.6,
+    "Foarte scăzută": 18.2,
+    "Scăzută": 30.1,
+    "Moderată": 18.4,
     "Moderat–ridicată": 0.0
   },
   "clase_mica_adanc_km2": {
@@ -48,28 +48,28 @@
     },
     "Rădăcinești": {
       "dist_km": 8.2,
-      "indice": 0.25,
-      "clasa": "Moderată",
+      "indice": 0.23,
+      "clasa": "Scăzută",
       "domeniu": "depresiune",
       "alt_m": 486
     },
     "Scăueni": {
       "dist_km": 8.8,
-      "indice": 0.23,
+      "indice": 0.21,
       "clasa": "Scăzută",
       "domeniu": "depresiune",
       "alt_m": 465
     },
     "Stoenești": {
       "dist_km": 6.9,
-      "indice": 0.32,
+      "indice": 0.27,
       "clasa": "Moderată",
       "domeniu": "depresiune",
       "alt_m": 391
     },
     "Brădișor": {
       "dist_km": 6.5,
-      "indice": 0.34,
+      "indice": 0.29,
       "clasa": "Moderată",
       "domeniu": "depresiune",
       "alt_m": 433
@@ -83,7 +83,7 @@
     },
     "Berislăvești": {
       "dist_km": 7.5,
-      "indice": 0.29,
+      "indice": 0.33,
       "clasa": "Moderată",
       "domeniu": "depresiune",
       "alt_m": 496
