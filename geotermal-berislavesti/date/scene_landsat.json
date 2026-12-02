@@ -1,0 +1,93 @@
+[
+ {
+  "lapse_C_per_km": -2.02,
+  "coef_cos_i": 4.5,
+  "coef_ndvi": 1.98,
+  "r2": 0.27,
+  "sd_C": 1.48,
+  "id": "LC08_L1TP_184029_20151223_20170331_01_T1",
+  "data": "20151223",
+  "sezon": "iarna",
+  "soare_elev": 19.9,
+  "acoperire_comuna": 1.0,
+  "lst_mediana_comuna_C": 11.7
+ },
+ {
+  "lapse_C_per_km": -6.31,
+  "coef_cos_i": 6.32,
+  "coef_ndvi": -0.55,
+  "r2": 0.55,
+  "sd_C": 1.2,
+  "id": "LC08_L1TP_183029_20140111_20170426_01_T1",
+  "data": "20140111",
+  "sezon": "iarna",
+  "soare_elev": 21.0,
+  "acoperire_comuna": 0.72,
+  "lst_mediana_comuna_C": 5.0
+ },
+ {
+  "lapse_C_per_km": 0.58,
+  "coef_cos_i": 4.55,
+  "coef_ndvi": 4.53,
+  "r2": 0.32,
+  "sd_C": 1.66,
+  "id": "LC08_L1TP_184029_20151105_20170402_01_T1",
+  "data": "20151105",
+  "sezon": "iarna",
+  "soare_elev": 28.3,
+  "acoperire_comuna": 1.0,
+  "lst_mediana_comuna_C": 15.3
+ },
+ {
+  "lapse_C_per_km": -4.33,
+  "coef_cos_i": 5.8,
+  "coef_ndvi": 0.36,
+  "r2": 0.44,
+  "sd_C": 1.5,
+  "id": "LC08_L1TP_184029_20211121_20211130_01_T1",
+  "data": "20211121",
+  "sezon": "iarna",
+  "soare_elev": 23.9,
+  "acoperire_comuna": 1.0,
+  "lst_mediana_comuna_C": 10.0
+ },
+ {
+  "lapse_C_per_km": -6.28,
+  "coef_cos_i": 5.63,
+  "coef_ndvi": -10.27,
+  "r2": 0.74,
+  "sd_C": 1.24,
+  "id": "LC08_L1TP_184029_20200830_20200906_01_T1",
+  "data": "20200830",
+  "sezon": "vara",
+  "soare_elev": 50.6,
+  "acoperire_comuna": 1.0,
+  "lst_mediana_comuna_C": 26.4
+ },
+ {
+  "lapse_C_per_km": -5.53,
+  "coef_cos_i": 4.07,
+  "coef_ndvi": -8.31,
+  "r2": 0.8,
+  "sd_C": 0.89,
+  "id": "LC08_L1TP_184029_20190812_20190820_01_T1",
+  "data": "20190812",
+  "sezon": "vara",
+  "soare_elev": 55.9,
+  "acoperire_comuna": 1.0,
+  "lst_mediana_comuna_C": 26.0
+ },
+ {
+  "lapse_C_per_km": -4.93,
+  "coef_cos_i": 5.65,
+  "coef_ndvi": -11.31,
+  "r2": 0.72,
+  "sd_C": 1.21,
+  "id": "LC08_L1TP_184029_20210801_20210810_01_T1",
+  "data": "20210801",
+  "sezon": "vara",
+  "soare_elev": 58.3,
+  "acoperire_comuna": 1.0,
+  "lst_mediana_comuna_C": 27.3
+ }
+]

@@ -168,6 +168,11 @@ def main():
     for l in lin:
         if l.length > 0.009:  # doar lineamentele mai lungi de ~0,9 km
             ax.plot(*l.xy, color="#5a0070", lw=0.5, alpha=0.7, zorder=2)
+    an_path = os.path.join(DATE, "anomalii_termale.geojson")
+    anom = load("anomalii_termale.geojson") if os.path.exists(an_path) else []
+    for f in anom:
+        x, y = f["geometry"]["coordinates"]
+        ax.plot(x, y, "o", ms=9, mfc="none", mec="#ff00ff", mew=2, zorder=6)
     ax.contour(LON, LAT, d, levels=[3, 6, 9, 12], colors="#7a0000", linewidths=0.6, linestyles=":")
     for lv in [6, 9, 12]:
         j = np.argmin(np.abs(d[ny // 2 + 60, :] - lv))
@@ -178,6 +183,8 @@ def main():
           Line2D([], [], marker="v", ls="", mfc="#00bcd4", mec="k", label="Izvoare cartate în OpenStreetMap"),
           Line2D([], [], color="#7a0000", ls=":", label="Distanța față de forajele dovedite"),
           Line2D([], [], color="#5a0070", lw=1, label="Lineamente >0,9 km (DEM; fracturi posibile)"),
+          Line2D([], [], marker="o", ls="", ms=8, mfc="none", mec="#ff00ff", mew=2,
+                 label="Anomalie termală candidată Landsat (iarnă, nu vară)"),
           Line2D([], [], color="black", lw=2, label="Limita comunei Berislăvești")]
     ax.legend(handles=h, loc="lower right", fontsize=7.5, framealpha=0.9)
 

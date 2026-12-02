@@ -1,0 +1,157 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"suprafata_ha": 0.45,
+"z_mediu_iarna": 2.18,
+"frecventa_iarna": 0.8,
+"ndvi_vara": 0.73,
+"in_comuna": false,
+"tip_probabil": "vegetat (de verificat)",
+"alt_m": 669
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.50820007668894,
+45.30589050582128
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"suprafata_ha": 0.54,
+"z_mediu_iarna": 1.99,
+"frecventa_iarna": 0.67,
+"ndvi_vara": 0.69,
+"in_comuna": true,
+"tip_probabil": "vegetat (de verificat)",
+"alt_m": 639
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.432793909927977,
+45.30624019780131
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"suprafata_ha": 0.27,
+"z_mediu_iarna": 2.17,
+"frecventa_iarna": 0.67,
+"ndvi_vara": 0.79,
+"in_comuna": false,
+"tip_probabil": "vegetat (de verificat)",
+"alt_m": 899
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.340648484706442,
+45.304384841005046
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"suprafata_ha": 0.45,
+"z_mediu_iarna": 2.77,
+"frecventa_iarna": 0.95,
+"ndvi_vara": 0.51,
+"in_comuna": false,
+"tip_probabil": "vegetat (de verificat)",
+"alt_m": 787
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.509793303048543,
+45.278404543330986
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"suprafata_ha": 0.36,
+"z_mediu_iarna": 2.54,
+"frecventa_iarna": 0.75,
+"ndvi_vara": 0.51,
+"in_comuna": false,
+"tip_probabil": "vegetat (de verificat)",
+"alt_m": 475
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.29628615389864,
+45.28177593839361
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"suprafata_ha": 0.54,
+"z_mediu_iarna": 2.29,
+"frecventa_iarna": 0.72,
+"ndvi_vara": 0.55,
+"in_comuna": false,
+"tip_probabil": "vegetat (de verificat)",
+"alt_m": 512
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.29320766649692,
+45.28145976818476
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"suprafata_ha": 0.63,
+"z_mediu_iarna": 1.7,
+"frecventa_iarna": 0.67,
+"ndvi_vara": 0.81,
+"in_comuna": false,
+"tip_probabil": "vegetat (de verificat)",
+"alt_m": 720
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.275842353057936,
+45.22710111200653
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"suprafata_ha": 0.27,
+"z_mediu_iarna": 1.94,
+"frecventa_iarna": 0.67,
+"ndvi_vara": 0.79,
+"in_comuna": false,
+"tip_probabil": "vegetat (de verificat)",
+"alt_m": 492
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.28384988727955,
+45.21763775861005
+]
+}
+}
+]
+}

@@ -11,6 +11,7 @@
 3. **Potențial de adâncime:** zona de vest și centru a comunei (Berislăvești, Dângești, Brădișor, Stoenești) are favorabilitate **moderată** pe aproximativ 18 km². Rădăcinești, Scăueni, Robaia și sud-estul comunei au favorabilitate **scăzută**, iar rama montană din nord are favorabilitate **foarte scăzută**. Pe baza gradientului observat la Călimănești, temperatura estimată la 3.000 m este de **aproximativ 90–115 °C**. Existența unei ape termale exploatabile depinde însă de prezența și permeabilitatea rezervorului, care pot fi stabilite numai prin geofizică și foraj.
 4. **Potențial de mică adâncime (pompe de căldură):** este **disponibil practic peste tot** în comună. Pe aproximativ 50 km², adică pe versanții moderați și în vetrele satelor, se pot folosi sonde verticale. Pe lunca Coiștei / a Sălătrucelului (circa 1 km²) se pot folosi și sisteme deschise pe apa freatică. Aceasta este **opțiunea realistă pe termen scurt** pentru clădiri publice și locuințe.
 5. **Imaginile satelitare** (Sentinel-2, 7 indici spectrali, plus lineamente extrase din DEM) **nu arată nicio anomalie de suprafață clară** legată de ape termale. Comuna este acoperită aproape în totalitate de vegetație: 88% din suprafață are NDVI de vară peste 0,6. Lineamentele au două direcții dominante, **NV–SE (130–140°)** și NE–SV, aceleași cu direcțiile structurale carpatice. Densitatea lor este mai mare în centrul și estul comunei.
+6. **Analiza termală Landsat 8:** am folosit 4 scene de iarnă și 3 de vară. Nu am găsit o anomalie termală de suprafață regională. Apare un singur punct candidat în comună, de **0,5 ha, la nord de Dângești** (45,306° N, 24,433° E, 639 m), care trebuie verificat în teren. Nici zăcământul dovedit de la Călimănești nu are semnătură termală la suprafață, deci metoda are sensibilitate redusă pentru rezervoare de adâncime.
 
 ## Rezultate pe sate (panoul A)
 
@@ -60,9 +61,27 @@ Lineamentele au fost extrase automat din DEM-ul Copernicus de 30 m: umbriri sub 
 - Fracturile pot crește permeabilitatea rezervorului. De aceea, densitatea lineamentelor intră în indicele din panoul A ca un **modificator de ±15%**.
 - **Atenție:** o parte importantă a lineamentelor automate sunt de fapt văi, creste sau margini de versant, nu falii. Fără verificare în teren sau pe harta geologică, ele sunt doar **candidate**.
 
+### Analiză termală Landsat 8 (TIRS, banda 10)
+
+![Landsat termal](harta/landsat_termal_berislavesti.png)
+
+**Date:** Landsat 8 Collection 1 L1TP (USGS/NASA), arhiva publică Google Cloud, path/row 183/029 și 184/029, cu nori sub 3%. Din 8 scene de iarnă/toamnă târzie selectate, 4 au acoperit cel puțin 70% din comună fără nori sau zăpadă: 05.11.2015, 23.12.2015, 11.01.2014 și 21.11.2021. Pentru comparație am folosit 3 scene de vară: 12.08.2019, 30.08.2020 și 01.08.2021. Detaliile sunt în `date/scene_landsat.json`.
+
+**Metodă** (`scripturi/landsat_termal.py`):
+1. Temperatura de strălucire din banda 10, transformată în **temperatura suprafeței (LST)** cu emisivitate estimată din NDVI (metoda pragurilor NDVI, Sobrino et al. 2004).
+2. Pentru fiecare scenă, regresie LST ~ altitudine + iluminare solară (cos i, calculat din DEM și poziția soarelui) + NDVI. **Reziduul standardizat (z)** elimină efectele de relief, expunere și vegetație. R² a fost 0,27–0,55 iarna și 0,72–0,80 vara. Gradientul altitudinal a ieșit între −2 și −6 °C/km.
+3. **Anomalie candidată** = z > 2 în cel puțin 60% din scenele de iarnă, z mediu peste 1,5 și **fără** anomalie caldă vara (z de vară sub 0,5). Am ales scenele de iarnă pentru că încălzirea solară este minimă (soare la 20–28°), iar un flux geotermal s-ar vedea relativ mai bine. Petele calde în ambele anotimpuri (≈169 ha în zonă) sunt pajiști, arături sau versanți însoriți, adică efecte de folosință a terenului.
+
+**Rezultate:**
+- **8 anomalii candidate** în toată zona analizată, fiecare de 0,3–0,6 ha. **Una singură este în comună:** 0,54 ha, la 45,3062° N / 24,4328° E, 639 m altitudine, la nord de Dângești, în zonă vegetată (NDVI de vară 0,69). Celelalte sunt pe versanții Coziei și la est de comună.
+- **Lângă forajele dovedite de la Căciulata–Cozia nu apare nicio anomalie** (z maxim 1,9). Este un rezultat de control important: un rezervor la 3 km, fără emergențe naturale, **nu produce semnal termal la suprafață** detectabil de Landsat. Prin urmare, **absența anomaliilor în comună nu este un argument contra potențialului de adâncime**, iar candidata de la Dângești nu este o dovadă pentru el.
+- Candidata de la Dângești poate fi un izvor necartat, un mic drenaj de ape subterane mai calde, un efect de folosință a terenului sau, cel mai probabil, zgomot. Rezoluția nativă TIRS este de 100 m, iar suprafața candidatei e sub un pixel nativ. Recomandăm o **verificare simplă în teren**: termometru în izvoare sau pâraie, eventual o observație iarna, când zăpada se topește mai repede deasupra surselor calde.
+
+**Limitări:** LST fără corecție atmosferică (eroare absolută de ±2–3 °C; contrastele din aceeași scenă rămân utilizabile); scene de zi (Landsat nu achiziționează sistematic noaptea aici); numai 4 scene de iarnă valide; arhiva Collection 1 se oprește la sfârșitul lui 2021.
+
 ### Ce nu am putut folosi
 
-- **Date termale în infraroșu** (Landsat 8/9 bandă 10 / temperatura suprafeței, ASTER, ECOSTRESS): arhivele nu au fost accesibile din mediul de lucru folosit. Rezoluția de 70–100 m și lipsa emergențelor calde la suprafață ar limita oricum utilitatea lor aici. Recomandăm totuși o analiză a scenelor Landsat de **noapte, din iarnă**, pentru a căuta eventuale pete calde de-a lungul lineamentelor NV–SE.
+- **Landsat 9 / Collection 2 și scene de noapte, ASTER, ECOSTRESS:** nu au fost accesibile din mediul de lucru folosit. Scenele de noapte din iarnă ar fi cele mai sensibile la anomalii geotermale. Merită comandate de la USGS pentru zona Dângești și lineamentele NV–SE.
 - **InSAR Sentinel-1:** ar fi util pentru cartarea alunecărilor active, înainte de amplasarea oricărui foraj.
 
 ## Date de referință din literatură (Valea Oltului)
@@ -132,6 +151,9 @@ Toți parametrii sunt definiți la începutul scriptului [`scripturi/genereaza_h
 | `harta/statistici_satelitare.json` | statistici pe comună pentru indici și lineamente |
 | `date/lineamente.geojson` | segmentele de lineament (lungime, azimut) |
 | `date/scene_sentinel2.json` | scenele Sentinel-2 folosite |
+| `harta/landsat_termal_berislavesti.png` | LST iarnă/vară, reziduuri termale, frecvență și anomalii candidate |
+| `harta/statistici_landsat.json`, `date/scene_landsat.json`, `date/anomalii_termale.geojson` | statistici, scene și anomalii termale |
+| `scripturi/landsat_termal.py` | analiza termală Landsat (rulați după `indici_satelitari.py`) |
 | `scripturi/indici_satelitari.py` | descarcă scenele Sentinel-2 și calculează indicii și lineamentele (rulați-l înaintea `genereaza_harta.py`) |
 | `date/foraje_referinta.geojson` | forajele de referință (poziții aproximative) și parametrii lor |
 | `date/limita_comuna_berislavesti.geojson` | limita comunei |
@@ -150,3 +172,5 @@ Toți parametrii sunt definiți la începutul scriptului [`scripturi/genereaza_h
 8. Copernicus DEM GLO-30, © DLR e.V. 2010–2014 și © Airbus Defence and Space GmbH 2014–2018, furnizat în cadrul programului Copernicus. https://copernicus-dem-30m.s3.amazonaws.com/
 9. Overture Maps Foundation, release 2026-11-18.0 (divisions, base/water), date derivate din © OpenStreetMap contributors, ODbL. https://overturemaps.org
 10. Copernicus Sentinel-2 L2A (ESA), prin AWS Open Data Registry (Element 84). https://registry.opendata.aws/sentinel-2-l2a-cogs/
+11. Landsat 8 OLI/TIRS Collection 1 Level-1, USGS/NASA, prin Google Cloud Public Datasets. https://cloud.google.com/storage/docs/public-datasets/landsat
+12. Sobrino, J.A., Jiménez-Muñoz, J.C., Paolini, L. (2004). *Land surface temperature retrieval from LANDSAT TM 5.* Remote Sensing of Environment 90, 434–440.
