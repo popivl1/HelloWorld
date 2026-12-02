@@ -1,19 +1,29 @@
 {
   "suprafata_comuna_km2": 66.6,
+  "acoperire_foaie_126b_pct": 100.0,
   "altitudine_m": [
     343,
     680,
     1286
   ],
-  "distanta_foraje_km": [
-    4.9,
-    13.2
-  ],
+  "cadere_calibrata_grd": 28.2,
+  "geologie_comuna_km2": {
+    "Cristalin": 2.1,
+    "Senonian": 4.4,
+    "Eocen (cgl. Călimănești)": 7.0,
+    "Eocen sup. (marne Olănești)": 8.1,
+    "Oligocen–Miocen": 45.1
+  },
+  "adancime_acoperis_senonian_comuna_m": {
+    "p10": 530,
+    "mediana": 2249,
+    "p90": 3308
+  },
   "clase_adanc_km2": {
-    "Foarte scăzută": 18.2,
-    "Scăzută": 30.1,
-    "Moderată": 18.4,
-    "Moderat–ridicată": 0.0
+    "Foarte scăzută": 13.0,
+    "Scăzută": 9.4,
+    "Moderată": 19.2,
+    "Ridicată": 25.0
   },
   "clase_mica_adanc_km2": {
     "lunca_terasa": 1.1,
@@ -21,72 +31,82 @@
     "panta_abrupta": 14.9
   },
   "temperatura_estimata_C": {
-    "1000 m": [
-      38,
-      45
-    ],
-    "2000 m": [
-      66,
-      80
-    ],
-    "3000 m": [
-      94,
-      115
-    ],
-    "3500 m": [
-      108,
-      132
-    ]
+    "1000 m": 40,
+    "2000 m": 70,
+    "3000 m": 100,
+    "3300 m": 109
   },
+  "izvoare_harta_geologica_in_comuna": 0,
   "sate": {
     "Dângești": {
-      "dist_km": 7.0,
-      "indice": 0.31,
-      "clasa": "Moderată",
-      "domeniu": "depresiune",
-      "alt_m": 585
+      "geologie": "Eocen (cgl. Călimănești)",
+      "alt_m": 585,
+      "adancime_senonian_m": 660.0,
+      "T_acoperis_C": 30,
+      "T_mijloc_rezervor_C": 49,
+      "indice": 0.25,
+      "clasa": "Scăzută",
+      "dist_foraje_km": 7.0
     },
     "Rădăcinești": {
-      "dist_km": 8.2,
-      "indice": 0.23,
-      "clasa": "Scăzută",
-      "domeniu": "depresiune",
-      "alt_m": 486
+      "geologie": "Oligocen–Miocen",
+      "alt_m": 486,
+      "adancime_senonian_m": 1630.0,
+      "T_acoperis_C": 59,
+      "T_mijloc_rezervor_C": 79,
+      "indice": 0.57,
+      "clasa": "Moderată",
+      "dist_foraje_km": 8.2
     },
     "Scăueni": {
-      "dist_km": 8.8,
-      "indice": 0.21,
-      "clasa": "Scăzută",
-      "domeniu": "depresiune",
-      "alt_m": 465
+      "geologie": "Oligocen–Miocen",
+      "alt_m": 465,
+      "adancime_senonian_m": 2360.0,
+      "T_acoperis_C": 81,
+      "T_mijloc_rezervor_C": 100,
+      "indice": 0.8,
+      "clasa": "Ridicată",
+      "dist_foraje_km": 8.8
     },
     "Stoenești": {
-      "dist_km": 6.9,
-      "indice": 0.27,
+      "geologie": "Oligocen–Miocen",
+      "alt_m": 391,
+      "adancime_senonian_m": 1840.0,
+      "T_acoperis_C": 65,
+      "T_mijloc_rezervor_C": 85,
+      "indice": 0.6,
       "clasa": "Moderată",
-      "domeniu": "depresiune",
-      "alt_m": 391
+      "dist_foraje_km": 6.9
     },
     "Brădișor": {
-      "dist_km": 6.5,
-      "indice": 0.29,
+      "geologie": "Eocen sup. (marne Olănești)",
+      "alt_m": 433,
+      "adancime_senonian_m": 1370.0,
+      "T_acoperis_C": 51,
+      "T_mijloc_rezervor_C": 71,
+      "indice": 0.46,
       "clasa": "Moderată",
-      "domeniu": "depresiune",
-      "alt_m": 433
+      "dist_foraje_km": 6.5
     },
     "Robaia": {
-      "dist_km": 11.0,
-      "indice": 0.16,
-      "clasa": "Scăzută",
-      "domeniu": "depresiune",
-      "alt_m": 604
+      "geologie": "Oligocen–Miocen",
+      "alt_m": 604,
+      "adancime_senonian_m": 3200.0,
+      "T_acoperis_C": 106,
+      "T_mijloc_rezervor_C": 126,
+      "indice": 0.49,
+      "clasa": "Moderată",
+      "dist_foraje_km": 11.0
     },
     "Berislăvești": {
-      "dist_km": 7.5,
-      "indice": 0.33,
-      "clasa": "Moderată",
-      "domeniu": "depresiune",
-      "alt_m": 496
+      "geologie": "Oligocen–Miocen",
+      "alt_m": 496,
+      "adancime_senonian_m": 2750.0,
+      "T_acoperis_C": 92,
+      "T_mijloc_rezervor_C": 112,
+      "indice": 0.85,
+      "clasa": "Ridicată",
+      "dist_foraje_km": 7.5
     }
   }
 }

@@ -33,10 +33,16 @@ DEM_FILE = os.path.join(ROOT, ".cache", "copernicus_N45_E024.tif")
 BBOX = (24.28, 45.18, 24.56, 45.36)  # lon_min, lat_min, lon_max, lat_max
 
 # ---------------- parametrii modelului (vezi README) ----------------
-L_KM = 6.0                 # lungimea de atenuare a încrederii față de forajele dovedite
-F_DOMENIU = {"depresiune": 1.0, "rama": 0.6, "cristalin": 0.3}
-T_SOL = 10.0               # temperatura medie anuală la suprafață, °C (aprox.)
-GRAD_MIN, GRAD_MAX = 2.8, 3.5  # °C/100 m (2,8 = calibrat pe 92–95 °C la ~3 km; 3,5 = lit.)
+T_SOL = 10.0          # temperatura medie anuală la suprafață, °C
+GRAD = 3.0            # gradient geotermic, °C/100 m (valoare locală indicată de beneficiar; lit.: 3,0–3,5)
+GROS_SENONIAN = 1300  # grosimea verticală a Senonianului (m), măsurată pe secțiunea geologică 1 a foii 126b
+CALIB = (24.3882, 45.2488, -1500)  # Sălătrucel / V. Sălătrucel: acoperișul Senonianului la -1500 m (secțiunea 1)
+ADANC_MAX = 3300      # limita economică de foraj (m), cf. Lipan & Dimitriu (2022)
+L_KM = 6.0            # atenuarea încrederii față de zăcământul dovedit (pondere mică)
+GEO_TIF = "geologie_126b.tif"
+DOMENII = {1: "Cristalin", 2: "Senonian", 3: "Eocen (cgl. Călimănești)", 4: "Eocen sup. (marne Olănești)",
+           5: "Oligocen–Miocen"}
+GEO_COL = {1: "#f0a080", 2: "#f5ef6a", 3: "#8b5a1a", 4: "#d8a84a", 5: "#f39c12"}
 
 
 def load(name):
@@ -74,13 +80,33 @@ def main():
     d = np.min([np.hypot((LON - x) * kx, (LAT - y) * ky) for x, y in W], axis=0)
     p_dist = np.exp(-d / L_KM)
 
-    # 2) domenii geologice SCHEMATICE (proxy morfologic, nu hartă geologică!)
-    dem_s = ndimage.gaussian_filter(dem, 4)
-    dom = np.full(dem.shape, "depresiune", dtype=object)
-    dom[(dem_s > 700) & (LAT > 45.28)] = "rama"
-    dom[(dem_s > 750) & (LAT > 45.295) & (LON < 24.43)] = "cristalin"
-    dom[(dem_s > 900) & (LON < 24.37)] = "cristalin"
-    f_dom = np.vectorize(F_DOMENIU.get)(dom).astype(float)
+    # 2) geologia: foaia 126b Călimănești 1:50.000 (IGG 1977), georeferențiată și clasificată
+    from rasterio.warp import reproject, Resampling
+    bed = np.zeros(dem.shape, np.uint8)
+    with rasterio.open(os.path.join(DATE, GEO_TIF)) as g:
+        reproject(rasterio.band(g, 2), bed, dst_transform=tr, dst_crs="EPSG:4326", resampling=Resampling.mode)
+    pe_foaie = bed > 0
+    # adâncimea acoperișului Senonianului sub formațiunile mai noi (structură monoclinală, cădere spre SSE)
+    px_m = (tr.a * kx * 1000, abs(tr.e) * ky * 1000)
+    sen = bed == 2
+    dist, (ii, jj) = ndimage.distance_transform_edt(~sen, sampling=(px_m[1], px_m[0]), return_indices=True)
+    z_contact = dem[ii, jj]
+    ci, cj = int((CALIB[1] - tr.f) / tr.e), int((CALIB[0] - tr.c) / tr.a)
+    tan_d = (z_contact[ci, cj] - CALIB[2]) / dist[ci, cj]
+    dip = np.degrees(np.arctan(tan_d))
+    top_asl = z_contact - dist * tan_d                  # cota acoperișului Senonianului (m)
+    D_top = np.where(np.isin(bed, [3, 4, 5]), dem - top_asl, 0.0)
+    D_top[bed == 1] = np.nan                            # cristalin: Senonianul lipsește
+    D_top[~pe_foaie] = np.nan
+    D_mid = D_top + GROS_SENONIAN / 2
+    T_top = T_SOL + GRAD * D_top / 100
+    T_mid = T_SOL + GRAD * D_mid / 100
+    # scor: temperatura la mijlocul rezervorului, dacă e accesibil (< 3,3 km); penalizare peste limită
+    sc = np.clip((T_mid - 30) / (100 - 30), 0, 1)
+    sc = np.where(D_mid > ADANC_MAX, np.clip(1 - (D_mid - ADANC_MAX) / 1500, 0, 1) * 0.9, sc)
+    sc = np.where(bed == 2, 0.15, sc)                  # Senonian la zi: zonă de alimentare, rece
+    sc = np.where(bed == 1, 0.05, sc)
+    sc = np.where(pe_foaie, sc, np.nan)
 
     # 3) modificator din lineamente (fracturare ⇒ permeabilitate posibil mai mare), ±15%
     lin_path = os.path.join(DATE, "lineamente.geojson")
@@ -93,9 +119,9 @@ def main():
         f_lin = 0.85 + 0.30 * dn
     else:
         f_lin = 1.0
-    idx = p_dist * f_dom * f_lin
-    bounds = [0, 0.12, 0.25, 0.40, 1.0]
-    labels = ["Foarte scăzută", "Scăzută", "Moderată", "Moderat–ridicată"]
+    idx = sc * f_lin * (0.85 + 0.15 * p_dist)
+    bounds = [0, 0.2, 0.4, 0.6, 2.0]
+    labels = ["Foarte scăzută", "Scăzută", "Moderată", "Ridicată"]
     cmap = ListedColormap(["#d9d9d9", "#fdd49e", "#fc8d59", "#b30000"])
     norm = BoundaryNorm(bounds, cmap.N)
 
@@ -139,9 +165,6 @@ def main():
             ax.annotate(f["properties"]["nume"], (x, y), xytext=(4, 3), textcoords="offset points",
                         fontsize=8 if inside else 7, fontweight="bold" if inside else "normal",
                         bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.6))
-        for f in springs:
-            x, y = f["geometry"]["coordinates"]
-            ax.plot(x, y, "v", ms=4, mfc="#00bcd4", mec="black", mew=0.4)
         for f in wells:
             x, y = f["geometry"]["coordinates"]
             ax.plot(x, y, "*", ms=15, mfc="yellow", mec="black", mew=0.8, zorder=5)
@@ -160,37 +183,60 @@ def main():
         ax.annotate("N", xy=(BBOX[2] - 0.012, BBOX[3] - 0.01), xytext=(BBOX[2] - 0.012, BBOX[3] - 0.035),
                     arrowprops=dict(arrowstyle="-|>", color="black"), ha="center", fontsize=10, fontweight="bold")
 
-    fig, axs = plt.subplots(1, 2, figsize=(17, 7.6), constrained_layout=True)
-    # Panou A
+    geo_springs = load("izvoare_harta_geologica.geojson")
+
+    def springs_geo(ax):
+        for f in geo_springs:
+            x, y = f["geometry"]["coordinates"]
+            t = f["properties"]["tip"] == "termal"
+            ax.plot(x, y, "o", ms=6, mfc="#8b0000" if t else "#1f3f8f", mec="white", mew=0.8, zorder=7)
+
+    def outside(ax):
+        ax.contourf(LON, LAT, (~pe_foaie).astype(float), levels=[0.5, 1.5], colors="none", hatches=["////"], zorder=1)
+
+    fig, axs = plt.subplots(1, 3, figsize=(25, 7.0), constrained_layout=True)
+    # Panou A: geologie
     ax = axs[0]
-    base(ax, "A. Geotermal de adâncime (apă termală, ~2,5–3,5 km)\nFavorabilitate relativă – indice calitativ (distanță × domeniu × fracturare)")
-    ax.imshow(np.ma.masked_where(False, idx), extent=ext, cmap=cmap, norm=norm, alpha=0.45, zorder=1)
+    base(ax, "A. Geologie – Harta geologică 1:50.000, foaia 126b Călimănești\n(IGG 1977), georeferențiată și clasificată")
+    gcm = ListedColormap([GEO_COL[i] for i in range(1, 6)])
+    ax.imshow(np.where(pe_foaie, bed, np.nan), extent=ext, cmap=gcm, vmin=0.5, vmax=5.5, alpha=0.6, zorder=1,
+              interpolation="nearest")
+    outside(ax)
+    springs_geo(ax)
+    h = [Patch(fc=GEO_COL[i], ec="k", alpha=0.7, label=DOMENII[i]) for i in range(1, 6)]
+    h += [Line2D([], [], marker="o", ls="", mfc="#8b0000", mec="w", ms=7, label="Izvor termal (harta geologică)"),
+          Line2D([], [], marker="o", ls="", mfc="#1f3f8f", mec="w", ms=7, label="Izvor mineral (harta geologică)"),
+          Line2D([], [], marker="*", ls="", ms=12, mfc="yellow", mec="k", label="Foraje geotermale 1006/1008/1009"),
+          Patch(fc="none", ec="k", hatch="////", label="În afara foii 126b (fără date)")]
+    ax.legend(handles=h, loc="lower right", fontsize=7.2, framealpha=0.92)
+
+    # Panou B: potențial de adâncime
+    ax = axs[1]
+    base(ax, f"B. Geotermal de adâncime: rezervorul senonian\nfavorabilitate + adâncimea acoperișului (căd. {dip:.0f}° SSE, gradient {GRAD:.0f} °C/100 m)")
+    ax.imshow(np.where(pe_foaie, idx, np.nan), extent=ext, cmap=cmap, norm=norm, alpha=0.5, zorder=1)
+    outside(ax)
+    cs = ax.contour(LON, LAT, np.where(np.isfinite(D_top) & (D_top > 0), D_top, np.nan) / 1000,
+                    levels=[1, 2, 3, 4], colors="#3b0060", linewidths=0.9, zorder=3)
+    ax.clabel(cs, fmt=lambda v: f"{v:.0f} km", fontsize=7)
     for l in lin:
-        if l.length > 0.009:  # doar lineamentele mai lungi de ~0,9 km
-            ax.plot(*l.xy, color="#5a0070", lw=0.5, alpha=0.7, zorder=2)
+        if l.length > 0.009:
+            ax.plot(*l.xy, color="#5a0070", lw=0.35, alpha=0.45, zorder=2)
     an_path = os.path.join(DATE, "anomalii_termale.geojson")
-    anom = load("anomalii_termale.geojson") if os.path.exists(an_path) else []
-    for f in anom:
+    for f in (load("anomalii_termale.geojson") if os.path.exists(an_path) else []):
         x, y = f["geometry"]["coordinates"]
         ax.plot(x, y, "o", ms=9, mfc="none", mec="#ff00ff", mew=2, zorder=6)
-    ax.contour(LON, LAT, d, levels=[3, 6, 9, 12], colors="#7a0000", linewidths=0.6, linestyles=":")
-    for lv in [6, 9, 12]:
-        j = np.argmin(np.abs(d[ny // 2 + 60, :] - lv))
-        ax.text(lons[j], lats[ny // 2 + 60], f"{lv} km", fontsize=6.5, color="#7a0000")
+    springs_geo(ax)
     h = [Patch(fc=cmap(i), ec="k", alpha=0.6, label=labels[i]) for i in range(4)]
-    h += [Line2D([], [], marker="*", ls="", ms=12, mfc="yellow", mec="k",
-                 label="Foraje geotermale Cozia–Căciulata–Călimănești\n(92–95 °C, >3000 m; poziție aproximativă)"),
-          Line2D([], [], marker="v", ls="", mfc="#00bcd4", mec="k", label="Izvoare cartate în OpenStreetMap"),
-          Line2D([], [], color="#7a0000", ls=":", label="Distanța față de forajele dovedite"),
-          Line2D([], [], color="#5a0070", lw=1, label="Lineamente >0,9 km (DEM; fracturi posibile)"),
-          Line2D([], [], marker="o", ls="", ms=8, mfc="none", mec="#ff00ff", mew=2,
-                 label="Anomalie termală candidată Landsat (iarnă, nu vară)"),
-          Line2D([], [], color="black", lw=2, label="Limita comunei Berislăvești")]
-    ax.legend(handles=h, loc="lower right", fontsize=7.5, framealpha=0.9)
+    h += [Line2D([], [], color="#3b0060", label="Adâncimea acoperișului Senonianului (km sub teren)"),
+          Line2D([], [], color="#5a0070", lw=0.8, label="Lineamente >0,9 km (DEM)"),
+          Line2D([], [], marker="o", ls="", ms=8, mfc="none", mec="#ff00ff", mew=2, label="Anomalie termală candidată Landsat"),
+          Line2D([], [], marker="o", ls="", mfc="#8b0000", mec="w", ms=7, label="Izvoare termale / minerale"),
+          Line2D([], [], marker="*", ls="", ms=12, mfc="yellow", mec="k", label="Foraje 92–95 °C, >3000 m")]
+    ax.legend(handles=h, loc="lower right", fontsize=7.2, framealpha=0.92)
 
-    # Panou B
-    ax = axs[1]
-    base(ax, "B. Geotermal de mică adâncime (pompe de căldură, <200 m)\nAdecvare după relief")
+    # Panou C
+    ax = axs[2]
+    base(ax, "C. Geotermal de mică adâncime (pompe de căldură, <200 m)\nAdecvare după relief")
     ax.imshow(sh, extent=ext, cmap=sh_cmap, vmin=0.5, vmax=3.5, alpha=0.45, zorder=1)
     h = [Patch(fc="#2171b5", alpha=0.6, ec="k", label="Lunci/terase: sonde verticale + posibil sistem\n"
                                                          "deschis pe apa freatică (de verificat debitul)"),
@@ -198,40 +244,47 @@ def main():
                                                          "sau colectori orizontali"),
          Patch(fc="#c7c7c7", alpha=0.6, ec="k", label="Pante >20°: acces dificil; atenție la alunecări"),
          Line2D([], [], color="black", lw=2, label="Limita comunei Berislăvești")]
-    ax.legend(handles=h, loc="lower right", fontsize=7.5, framealpha=0.9)
+    ax.legend(handles=h, loc="lower right", fontsize=7.2, framealpha=0.92)
 
     fig.suptitle("Potențialul geotermal al comunei Berislăvești (jud. Vâlcea) – hartă preliminară, de birou",
-                 fontsize=14, fontweight="bold")
+                 fontsize=15, fontweight="bold")
     fig.text(0.01, 0.003,
-             "Relief: Copernicus DEM GLO-30 (© DLR & Airbus, programul Copernicus). Limite, localități, ape: Overture Maps 2026-11-18 / © OpenStreetMap (ODbL). "
-             "Lineamente: analiză proprie DEM. Date foraje: Rosca et al. (2010), Antics & Rosca (2003), Lipan & Dimitriu (2022).\n"
-             "Domeniile geologice sunt SCHEMATICE (deduse din relief). Hartă orientativă – NU înlocuiește prospecțiunea geologică/geofizică.",
+             "Geologie: Harta geologică a României 1:50.000, foaia 126b Călimănești (L-35-97-B), Institutul de Geologie și Geofizică, 1977 – georeferențiere pe colțurile foii (Pulkovo 1942→WGS84), clasificare automată a culorilor. "
+             "Relief: Copernicus DEM GLO-30 (© DLR & Airbus). Limite, localități, ape: Overture Maps / © OpenStreetMap (ODbL).\n"
+             "Date foraje: Rosca et al. (2010), Antics & Rosca (2003), Lipan & Dimitriu (2022). Adâncimea Senonianului extrapolată din secțiunea geologică 1 (monoclin). "
+             "Hartă orientativă – NU înlocuiește prospecțiunea geofizică și forajul de explorare.",
              fontsize=7, style="italic")
     os.makedirs(OUT, exist_ok=True)
-    fig.savefig(os.path.join(OUT, "harta_potential_geotermal_berislavesti.png"), dpi=170)
+    fig.savefig(os.path.join(OUT, "harta_potential_geotermal_berislavesti.png"), dpi=150, bbox_inches="tight", pad_inches=0.15)
 
     # statistici pentru raport
     cell_km2 = (tr.a * kx) * (abs(tr.e) * ky)
+    ok = in_c & pe_foaie
     st = {"suprafata_comuna_km2": round(float(in_c.sum() * cell_km2), 1),
+          "acoperire_foaie_126b_pct": round(float(ok.sum() / in_c.sum() * 100), 1),
           "altitudine_m": [round(float(dem[in_c].min())), round(float(np.median(dem[in_c]))), round(float(dem[in_c].max()))],
-          "distanta_foraje_km": [round(float(d[in_c].min()), 1), round(float(d[in_c].max()), 1)],
-          "clase_adanc_km2": {labels[i]: round(float(((idx >= bounds[i]) & (idx < bounds[i + 1]) & in_c).sum() * cell_km2), 1)
+          "cadere_calibrata_grd": round(float(dip), 1),
+          "geologie_comuna_km2": {DOMENII[c]: round(float(((bed == c) & in_c).sum() * cell_km2), 1) for c in DOMENII},
+          "adancime_acoperis_senonian_comuna_m": {p: round(float(np.nanpercentile(D_top[ok & (D_top > 0)], q)))
+                                                  for p, q in [("p10", 10), ("mediana", 50), ("p90", 90)]},
+          "clase_adanc_km2": {labels[i]: round(float(((idx >= bounds[i]) & (idx < bounds[i + 1]) & ok).sum() * cell_km2), 1)
                               for i in range(4)},
           "clase_mica_adanc_km2": {k: round(float(((sh == v) & in_c).sum() * cell_km2), 1)
                                    for k, v in [("lunca_terasa", 3), ("versant_moderat", 2), ("panta_abrupta", 1)]},
-          "temperatura_estimata_C": {f"{z} m": [round(T_SOL + GRAD_MIN * z / 100), round(T_SOL + GRAD_MAX * z / 100)]
-                                     for z in (1000, 2000, 3000, 3500)}}
-    # puncte cheie: centrul fiecărui sat al comunei
+          "temperatura_estimata_C": {f"{z} m": round(T_SOL + GRAD * z / 100) for z in (1000, 2000, 3000, 3300)},
+          "izvoare_harta_geologica_in_comuna": sum(comuna.contains(shape(f["geometry"])) for f in geo_springs)}
     st["sate"] = {}
     for f in vil:
         if f["properties"]["in_comuna"]:
             x, y = f["geometry"]["coordinates"]
             i, j = int((y - tr.f) / tr.e), int((x - tr.c) / tr.a)
             k = int(np.searchsorted(bounds, idx[i, j], side="right") - 1)
-            st["sate"][f["properties"]["nume"]] = {"dist_km": round(float(d[i, j]), 1),
-                                                   "indice": round(float(idx[i, j]), 2),
-                                                   "clasa": labels[min(k, 3)], "domeniu": dom[i, j],
-                                                   "alt_m": round(float(dem[i, j]))}
+            st["sate"][f["properties"]["nume"]] = {
+                "geologie": DOMENII.get(int(bed[i, j]), "—"), "alt_m": round(float(dem[i, j])),
+                "adancime_senonian_m": None if not np.isfinite(D_top[i, j]) else round(float(D_top[i, j]), -1),
+                "T_acoperis_C": None if not np.isfinite(T_top[i, j]) else round(float(T_top[i, j])),
+                "T_mijloc_rezervor_C": None if not np.isfinite(T_mid[i, j]) else round(float(T_mid[i, j])),
+                "indice": round(float(idx[i, j]), 2), "clasa": labels[min(k, 3)], "dist_foraje_km": round(float(d[i, j]), 1)}
     with open(os.path.join(OUT, "statistici.json"), "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, indent=2)
     print(json.dumps(st, ensure_ascii=False, indent=1))

@@ -1,31 +1,32 @@
 # Potențialul geotermal al comunei Berislăvești (jud. Vâlcea)
 
-**Studiu preliminar de birou, decembrie 2026.** Lucrarea se bazează numai pe date publice. Nu s-au făcut măsurători în teren și nu s-a consultat nicio hartă geologică la scară mare. Rezultatul este un **indice calitativ de favorabilitate**, nu o evaluare de resurse sau rezerve.
+**Studiu preliminar de birou, decembrie 2026.** Lucrarea se bazează pe date publice și pe **Harta geologică a României 1:50.000, foaia 126b Călimănești (L-35-97-B, IGG 1977)**, furnizată de beneficiar. Nu s-au făcut măsurători în teren. Rezultatul este un **indice calitativ de favorabilitate**, nu o evaluare de resurse sau rezerve.
 
 ![Harta potențialului geotermal](harta/harta_potential_geotermal_berislavesti.png)
 
 ## Concluzii pe scurt
 
 1. **Comuna nu are niciun foraj geotermal sau izvor termal cunoscut** în sursele consultate. Cea mai apropiată resursă dovedită este zăcământul **Cozia–Căciulata–Călimănești** de pe Valea Oltului (forajele 1006, 1008 și 1009). Acesta produce apă de **92–95 °C** din foraje de **peste 3.000 m**, în siltite fisurate de vârstă senoniană, la debite de **8,5–22 l/s** pe sondă. Apa conține metan dizolvat și are o mineralizare totală de **13–16 g/l**.
-2. Teritoriul comunei se află la **4,9–13,2 km** est de aceste foraje, în aceeași unitate geologică: depresiunea Călimănești–Jiblea–Berislăvești, cu depozite cretacice, paleogene și neogene care se înclină spre sud. De aceea este **plauzibil**, dar **nedemonstrat**, ca rezervorul senonian să continue sub comună.
-3. **Potențial de adâncime:** zona de vest și centru a comunei (Berislăvești, Dângești, Brădișor, Stoenești) are favorabilitate **moderată** pe aproximativ 18 km². Rădăcinești, Scăueni, Robaia și sud-estul comunei au favorabilitate **scăzută**, iar rama montană din nord are favorabilitate **foarte scăzută**. Pe baza gradientului observat la Călimănești, temperatura estimată la 3.000 m este de **aproximativ 90–115 °C**. Existența unei ape termale exploatabile depinde însă de prezența și permeabilitatea rezervorului, care pot fi stabilite numai prin geofizică și foraj.
+2. **Harta geologică 1:50.000** (foaia 126b Călimănești) arată structura de sub comună. Nordul este format din cristalinul Coziei (2,1 km² în colțul de NV) și o bandă de **Senonian la zi** (4,4 km²). Peste ele urmează conglomeratele eocene de Călimănești (7 km²) și marnele de Olănești (8 km²). **Două treimi din comună (45 km²) sunt Oligocen–Miocen.** Stratele cad monoclinal spre SSE cu 15–35°, deci **Senonianul (rezervorul de la Călimănești) coboară sub comună** de la nord spre sud. Extrapolat din secțiunea geologică 1 a foii (căderea calibrată este de 28°), acoperișul Senonianului se află la aproximativ **0,5 km sub Dângești, 1,4–1,8 km sub Brădișor și Stoenești, 2,4–2,8 km sub Scăueni și Berislăvești și 3,2 km sub Robaia** (mediana în comună: 2,25 km).
+3. **Potențial de adâncime:** cu gradientul local de **3 °C/100 m**, temperatura este de 70 °C la 2 km, 100 °C la 3 km și 109 °C la 3,3 km (limita economică de foraj). Combinând adâncimea și temperatura rezervorului senonian, favorabilitatea este **ridicată** pe circa **25 km²**: centrul și sudul comunei, în jurul satelor Berislăvești și Scăueni, unde la mijlocul Senonianului se estimează aproximativ 100–112 °C la 2,4–3,4 km. Este **moderată** pe 19 km² (Stoenești, Brădișor, Rădăcinești și Robaia, unde rezervorul devine prea adânc), **scăzută** pe 9 km² (Dângești, cu rezervor puțin adânc și rece) și **foarte scăzută** pe 13 km² (cristalin și Senonian la zi, în nord). Clasele sunt **relative**: prezența și permeabilitatea Senonianului sub comună nu sunt dovedite și pot fi stabilite numai prin geofizică și foraj.
 4. **Potențial de mică adâncime (pompe de căldură):** este **disponibil practic peste tot** în comună. Pe aproximativ 50 km², adică pe versanții moderați și în vetrele satelor, se pot folosi sonde verticale. Pe lunca Coiștei / a Sălătrucelului (circa 1 km²) se pot folosi și sisteme deschise pe apa freatică. Aceasta este **opțiunea realistă pe termen scurt** pentru clădiri publice și locuințe.
 5. **Imaginile satelitare** (Sentinel-2, 7 indici spectrali, plus lineamente extrase din DEM) **nu arată nicio anomalie de suprafață clară** legată de ape termale. Comuna este acoperită aproape în totalitate de vegetație: 88% din suprafață are NDVI de vară peste 0,6. Lineamentele au două direcții dominante, **NV–SE (130–140°)** și NE–SV, aceleași cu direcțiile structurale carpatice. Densitatea lor este mai mare în centrul și estul comunei.
 6. **Analiza termală Landsat 8:** am folosit 4 scene de iarnă și 3 de vară. Nu am găsit o anomalie termală de suprafață regională. Apare un singur punct candidat în comună, de **0,5 ha, la nord de Dângești** (45,306° N, 24,433° E, 639 m), care trebuie verificat în teren. Nici zăcământul dovedit de la Călimănești nu are semnătură termală la suprafață, deci metoda are sensibilitate redusă pentru rezervoare de adâncime.
+7. **Izvoare:** harta geologică marchează **3 izvoare termale și 7 minerale** (sulfuroase, clorurate sodice), toate pe Valea Oltului între Cozia și Călimănești, la contactul Senonian–Eocen. **Niciunul nu se află în comună.**
 
-## Rezultate pe sate (panoul A)
+## Rezultate pe sate (panoul B)
 
-| Sat | Distanța față de foraje (km) | Indice | Clasă |
-|---|---|---|---|
-| Berislăvești | 7,5 | 0,33 | Moderată |
-| Dângești | 7,0 | 0,31 | Moderată |
-| Brădișor | 6,5 | 0,29 | Moderată |
-| Stoenești | 6,9 | 0,27 | Moderată |
-| Rădăcinești | 8,2 | 0,23 | Scăzută (la limită) |
-| Scăueni | 8,8 | 0,21 | Scăzută |
-| Robaia | 11,0 | 0,16 | Scăzută |
+| Sat | Geologie la zi | Acoperiș Senonian (m sub teren) | T acoperiș (°C) | T mijloc rezervor (°C) | Indice | Clasă |
+|---|---|---|---|---|---|---|
+| Berislăvești | Oligocen–Miocen | ~2.750 | ~92 | ~112 | 0,85 | Ridicată |
+| Scăueni | Oligocen–Miocen | ~2.360 | ~81 | ~100 | 0,80 | Ridicată |
+| Stoenești | Oligocen–Miocen | ~1.840 | ~65 | ~85 | 0,60 | Moderată (la limită) |
+| Rădăcinești | Oligocen–Miocen | ~1.630 | ~59 | ~79 | 0,57 | Moderată |
+| Robaia | Oligocen–Miocen | ~3.200 | ~106 | ~126 | 0,49 | Moderată (rezervor prea adânc) |
+| Brădișor | Eocen sup. (marne de Olănești) | ~1.370 | ~51 | ~71 | 0,46 | Moderată |
+| Dângești | Eocen (cgl. de Călimănești) | ~660 | ~30 | ~49 | 0,25 | Scăzută |
 
-Suprafețele pe clase în interiorul comunei (66,6 km² după limita din OSM) sunt: moderată 18,4 km², scăzută 30,1 km², foarte scăzută 18,2 km². Nicio zonă din comună nu atinge clasa „moderat–ridicată”. Valorile complete se găsesc în [`harta/statistici.json`](harta/statistici.json).
+„Mijloc rezervor” înseamnă acoperișul plus jumătate din grosimea Senonianului (1,3 km pe secțiunea 1). Cu o cădere între 20° și 35° în loc de 28°, adâncimile se modifică cu aproximativ ±35%. Suprafețele pe clase în comună (66,6 km²) sunt: ridicată 25,0 km², moderată 19,2 km², scăzută 9,4 km², foarte scăzută 13,0 km². Valorile complete se găsesc în [`harta/statistici.json`](harta/statistici.json).
 
 ## Analiza imaginilor satelitare
 
@@ -58,7 +59,7 @@ Compozițiile color incluse sunt: culori naturale (B4-B3-B2), fals color infraro
 
 Lineamentele au fost extrase automat din DEM-ul Copernicus de 30 m: umbriri sub 4 azimuturi (0/45/90/135°), detector de margini Canny, transformata Hough, segmente de cel puțin 600 m și eliminarea duplicatelor. Rezultatul este de **1.136 lineamente** în zona analizată, dintre care **231** în comună, cu o lungime totală de 200 km și o densitate medie de aproximativ 3,4 km/km². Direcția dominantă este **NV–SE (130–140°)**, cu o a doua familie NE–SV.
 
-- Fracturile pot crește permeabilitatea rezervorului. De aceea, densitatea lineamentelor intră în indicele din panoul A ca un **modificator de ±15%**.
+- Fracturile pot crește permeabilitatea rezervorului. De aceea, densitatea lineamentelor intră în indicele din panoul B ca un **modificator de ±15%**.
 - **Atenție:** o parte importantă a lineamentelor automate sunt de fapt văi, creste sau margini de versant, nu falii. Fără verificare în teren sau pe harta geologică, ele sunt doar **candidate**.
 
 ### Analiză termală Landsat 8 (TIRS, banda 10)
@@ -98,53 +99,68 @@ Lineamentele au fost extrase automat din DEM-ul Copernicus de 30 m: umbriri sub 
 | Putere instalată | 12,5–18 MWt, din care se folosesc aproximativ 7–8 MWt | [1], [2] |
 | Utilizări | termoficare Călimănești (aproximativ 2.250 de apartamente echivalente), balneologie și ștranduri | [2], [3] |
 
-Sursele nu concordă pe deplin, în special la adâncime și gradient. Diferențele țin probabil de forajele și perioadele la care se referă fiecare sursă. Pentru estimarea temperaturii am folosit un interval de **2,8–3,5 °C/100 m**. Valoarea de 2,8 rezultă din 92–95 °C măsurați la aproximativ 3 km, cu 10 °C la suprafață. Valoarea de 4,6–4,8 °C/100 m din [1] ar duce la peste 140 °C la 3 km, ceea ce nu se potrivește cu temperaturile măsurate, așa că am exclus-o.
+Sursele nu concordă pe deplin, în special la adâncime și gradient. Diferențele țin probabil de forajele și perioadele la care se referă fiecare sursă. Pentru estimarea temperaturii am folosit **3 °C/100 m**, valoarea locală indicată de beneficiar. Ea concordă cu [2] și cu temperaturile de 92–95 °C măsurate la capul de sondă din foraje de aproximativ 3 km (cu 10 °C la suprafață rezultă 100 °C la 3 km; apa se răcește puțin la urcarea în sondă). Valoarea de 4,6–4,8 °C/100 m din [1] ar duce la peste 140 °C la 3 km, ceea ce nu se potrivește cu temperaturile măsurate.
 
 **Fluxul termic** nu apare explicit în niciuna dintre sursele citite. Pentru o valoare regională se poate consulta harta fluxului termic al României din Demetrescu & Andreescu (1994) [6] sau Atlasul Geotermal al Europei [7]. Nu am verificat aceste valori la sursă în acest studiu.
 
-## Contextul geologic
+## Contextul geologic (foaia 126b Călimănești, 1:50.000, IGG 1977)
 
-Monografia depresiunii Jiblea–Berislăvești [4] și descrierea masivului Cozia [5] arată următoarele:
-- **Nordul** (masivul Cozia, Culmea Narățu) este format din roci metamorfice: gnaisul ocular de Cozia, gnais rubanat și micașisturi. În aceste roci nu există un rezervor poros. Pot exista cel mult fisuri locale, de aceea zona are favorabilitate foarte scăzută.
-- **Depresiunea** Călimănești–Jiblea–Berislăvești a fost un bazin de sedimentare din Paleogen până în Pliocen. Conține depozite cretacice, paleogene (conglomerate eocene, marne și argile din Eocenul superior) și neogene, așezate monoclinal spre sud. Spre sud este limitată de **falia pericarpatică**.
-- Sursele menționează **alunecări de teren active** la Berislăvești (pe dreapta Coiștei), Sălătrucel și Rădăcinești. Acest lucru contează la amplasarea oricărui foraj.
-- Rezervorul de la Călimănești se află în Senonian, adică sub depozitele paleogene. Senonianul este pomenit în [4] numai ca „depozite cretacice”, iar adâncimea lui sub Berislăvești este **necunoscută**.
+Redactori: B. Popescu, L. Szasz, H. Hann, A. Schuster. Foaia acoperă integral comuna.
+
+- **Cristalinul Coziei** (Precambrian superior, seria de Cumpăna: migmatite oftalmice – „gnaisele de Cozia”, paragnaise, micașisturi, amfibolite) apare în nordul foii și în colțul de NV al comunei. Nu este un rezervor poros. Contactul nordic este tectonic, cu falii inverse și zone de tectonizare intensă.
+- **Senonianul** (Campanian–Maastrichtian) este format din gresia de Turnu (gresii masive), stratele de Căciulata (alternanță de marne și gresii) și faciesul de Gosau (gresii, calcare, marne). Formează o bandă la zi de la Căciulata spre NE până la Dângești. **Este formațiunea rezervor a zăcământului Cozia–Călimănești.** Pe secțiunea 1 are o grosime verticală de aproximativ 1,3 km.
+- **Eocenul** este format din conglomeratele de Călimănești (Ypresian–Lutețian) și marnele de Olănești (Lutețian–Priabonian). Constituie o bandă care traversează comuna prin Dângești, Pătești și Brădișor.
+- **Oligocenul–Miocenul inferior și mediu** cuprinde conglomeratele de Cheia, marnele tip Pucioasa, gresiile de Muereasca, stratele de Gura Văii și conglomeratele de Mățău. Acoperă cea mai mare parte a comunei (Stoenești, Berislăvești, Scăueni, Robaia).
+- **Structura:** monoclin cu căderi de 15–35° spre SSE (valori măsurate pe hartă). Pe secțiunea 1 (NNV–SSE, prin V. Sălătrucel, Dl. Cârligu și Snamăna), acoperișul Senonianului ajunge la −1.500 m (cota absolută) sub V. Sălătrucel.
+- **Cuaternarul** cuprinde aluviunile și terasele Oltului și ale Sălătrucelului, plus numeroase **alunecări de teren** (în alb pe hartă, mai ales în Oligocen–Miocen), care contează la amplasarea oricărui foraj.
+- **Izvoare:** 3 termale (2 la Căciulata, 1 în aval de Cozia) și 7 minerale (sulfuroase, clorurate sodice; Căciulata, Păușa, Călimănești și V. Muereasca), toate pe Valea Oltului.
 
 ## Metodă
 
-**Panoul A, potențial de adâncime:** `indice = exp(−d / 6 km) × f_domeniu × f_fracturare`
-- `d` este distanța până la cel mai apropiat foraj de referință. Ea măsoară cât de sigură este extrapolarea unui rezervor dovedit, nu temperatura, care este probabil similară în toată zona.
-- `f_domeniu` are valoarea 1,0 în depresiunea sedimentară, 0,6 pe rama nordică (sedimentar subțire peste fundament) și 0,3 în cristalinul Cozia.
-- **Domeniile sunt schematice.** Ele au fost deduse din relief (altitudine netezită peste 700–900 m în nord), nu dintr-o hartă geologică. Limitele reale pot fi deplasate cu sute de metri sau chiar kilometri.
-- `f_fracturare` = 0,85–1,15, crescător cu densitatea lineamentelor (normalizată la percentila 95).
-- Pragurile claselor sunt 0,12 / 0,25 / 0,40.
+**Panoul A, geologie:** scriptul [`scripturi/harta_geologica.py`](scripturi/harta_geologica.py) face trei lucruri:
+1. **Georeferențiază** foaia 126b pe cele 4 colțuri ale chenarului (foaia L-35-97-B: 45°10'–45°20' N, 24°15'–24°30' E, în sistemul Pulkovo 1942), cu o transformare proiectivă, apoi o convertește în WGS84 cu pyproj. Verificarea vizuală pe localități, Olt și izvoare arată o eroare sub ~100–150 m.
+2. **Clasifică automat culorile** (k-means, 16 clase) în 5 domenii pre-cuaternare: cristalin, Senonian, Eocen (cgl.), Eocen sup. (marne), Oligocen–Miocen. Elimină textul și hașurile cu filtru de majoritate și înlocuiește Cuaternarul cu substratul dominant din jur.
+3. **Detectează izvoarele** după culoarea simbolurilor și le verifică vizual.
 
-**Panoul B, potențial de mică adâncime:** clasificare după panta și înălțimea relativă calculate din DEM. Clasele sunt: luncă/terasă (pantă sub 6° și sub 25 m deasupra minimului local), versant moderat și pantă peste 20°.
+**Panoul B, potențial de adâncime:**
+- **Adâncimea acoperișului Senonianului:** `D = dist × tg(δ) + (z_teren − z_contact)`. Aici `dist` este distanța până la limita de afloriment a Senonianului, iar `z_contact` este cota la acea limită. Valoarea `tg δ` este calibrată pe secțiunea 1 (acoperiș la −1.500 m sub Sălătrucel), ceea ce dă δ = 28°, în acord cu căderile de 15–35° de pe hartă.
+- **Temperatura:** `T = 10 °C + 3 °C/100 m × adâncime` (gradientul indicat de beneficiar; literatura dă 3,0–3,5 °C/100 m).
+- **Scor:** pornește de la temperatura la mijlocul rezervorului (`D + 650 m`). Este 0 la 30 °C și 1 la ≥100 °C, dacă mijlocul rezervorului este sub 3.300 m adâncime. Peste această limită scade liniar până la 0 la 4.800 m (rezervorul devine prea adânc pentru un foraj economic). Senonianul la zi primește 0,15 (zonă de alimentare, rece), iar cristalinul 0,05.
+- **Modificatori:** fracturarea (densitatea lineamentelor, 0,85–1,15) și distanța față de zăcământul dovedit (pondere 15%).
+- Pragurile claselor sunt 0,2 / 0,4 / 0,6.
+
+**Panoul C, potențial de mică adâncime:** clasificare după panta și înălțimea relativă calculate din DEM. Clasele sunt: luncă/terasă (pantă sub 6° și sub 25 m deasupra minimului local), versant moderat și pantă peste 20°.
 
 Toți parametrii sunt definiți la începutul scriptului [`scripturi/genereaza_harta.py`](scripturi/genereaza_harta.py) și pot fi modificați.
 
 ## Incertitudini și limitări (de citit înainte de orice decizie)
 
 - **Pozițiile forajelor 1006, 1008 și 1009 sunt aproximative (±1–1,5 km).** Sursele dau doar descrieri („pe dreapta Oltului”, „la 1,2 km de oraș”), nu coordonate.
-- **Nu s-a folosit nicio hartă geologică digitizată.** Harta geologică a României 1:200.000 și 1:50.000 (IGR), precum și profilele seismice și forajele de petrol din Depresiunea Getică (Petrom/ANRM), ar schimba esențial rezultatul.
+- **Harta geologică a fost digitizată automat**, pe baza culorilor. Limitele pot avea erori locale de 50–200 m, iar câteva parcele mici pot fi clasificate greșit (de exemplu Cuaternarul de pe Olt). Faliile de pe hartă nu au fost digitizate.
+- **Adâncimea Senonianului este o extrapolare** dintr-o singură secțiune, presupunând un monoclin cu cădere constantă. În realitate, căderea variază (15–35°), iar spre sud stratele se aplatizează. Grosimea Senonianului poate varia și ea: la Căciulata, unde Senonianul este la zi, forajele au atins totuși >3 km, deci acolo succesiunea senoniană și/sau fundamentul fisurat productiv sunt mai groase sau mai adânci decât arată modelul. Pentru adâncimi este nevoie de profile seismice (Petrom/ANRM) sau de un foraj de explorare.
+- Pe aceeași bază, modelul **subestimează** potențialul din zona forajelor de pe Olt, unde Senonianul aflorează. Clasa „foarte scăzută” de acolo nu contrazice zăcământul dovedit: ea descrie doar poziția rezervorului în modelul simplificat.
 - Indicele este **relativ**: arată unde este *mai probabil* să existe o resursă, nu *dacă* există. O clasă „moderată” nu înseamnă că un foraj va avea succes.
-- Gradientul și temperatura sunt extrapolate pe baza a 3–4 foraje de pe Olt.
+- Gradientul de 3 °C/100 m este considerat constant. Variațiile locale (±0,5 °C/100 m) schimbă temperatura la 3 km cu ±15 °C.
 - Unele detalii despre izvoare și foraje (de exemplu forajele 1004 și 1007) apar numai în partea din [4] pe care nu am putut-o citi integral, așa că nu le-am folosit.
-- Izvoarele de pe hartă sunt cele cartate în OpenStreetMap și pot fi incomplete. Niciunul nu se află în comună.
+- Izvoarele provin din harta geologică (1977) și pot fi incomplete. Niciunul nu se află în comună.
 - Un foraj de aproximativ 3 km costă de ordinul milioanelor de euro și are risc geologic ridicat. Apa ar fi mineralizată și ar conține metan, la fel ca la Călimănești.
 
 ## Pași recomandați
 
 1. Obținerea de la **ANRM / IGR** a datelor despre forajele 1004–1009 și despre eventualele foraje de petrol și gaze din zonă: coordonate, carotaj, temperaturi.
-2. Digitizarea hărții geologice 1:50.000 pentru zonă și refacerea panoului A cu limite reale.
-3. Studiu **geofizic** (magnetotelurică și/sau gravimetrie) între Sălătrucel și Berislăvești, pentru adâncimea fundamentului cristalin.
+2. Obținerea **profilelor seismice** și a carotajelor din Depresiunea Getică (ANRM / OMV Petrom) pe direcția Sălătrucel–Berislăvești–Robaia, pentru adâncimea reală a Senonianului.
+3. Studiu **geofizic** (magnetotelurică și/sau gravimetrie) pe aceeași direcție. Ținta prioritară este zona Berislăvești–Scăueni (acoperișul Senonianului estimat la 2,4–2,8 km), evitând alunecările de teren.
 4. Pe termen scurt: **studii de fezabilitate pentru pompe de căldură** cu sonde verticale (cu test de răspuns termic, TRT) pentru clădirile publice din Berislăvești, Brădișor și Stoenești.
 
 ## Fișiere
 
 | Fișier | Conținut |
 |---|---|
-| `harta/harta_potential_geotermal_berislavesti.png` | harta (2 panouri) |
+| `harta/harta_potential_geotermal_berislavesti.png` | harta (3 panouri: geologie, potențial de adâncime, pompe de căldură) |
+| `date/geologie_126b.tif`, `date/geologie_126b.geojson` | geologia digitizată din foaia 126b (raster WGS84 și poligoane) |
+| `date/izvoare_harta_geologica.geojson` | izvoarele termale și minerale de pe harta geologică |
+| `date/geologie_kmeans_centre.json` | centrele claselor de culoare folosite la clasificare |
+| `scripturi/harta_geologica.py` | georeferențierea și clasificarea foii 126b (necesită scanarea, care nu este inclusă) |
 | `harta/statistici.json` | suprafețe pe clase, valori pe sate, temperaturi estimate |
 | `harta/indici_satelitari_berislavesti.png` | 3 compoziții color + 7 indici spectrali + anomalii de alterare |
 | `harta/lineamente_berislavesti.png` | lineamente, densitate, diagramă rose |
@@ -174,3 +190,4 @@ Toți parametrii sunt definiți la începutul scriptului [`scripturi/genereaza_h
 10. Copernicus Sentinel-2 L2A (ESA), prin AWS Open Data Registry (Element 84). https://registry.opendata.aws/sentinel-2-l2a-cogs/
 11. Landsat 8 OLI/TIRS Collection 1 Level-1, USGS/NASA, prin Google Cloud Public Datasets. https://cloud.google.com/storage/docs/public-datasets/landsat
 12. Sobrino, J.A., Jiménez-Muñoz, J.C., Paolini, L. (2004). *Land surface temperature retrieval from LANDSAT TM 5.* Remote Sensing of Environment 90, 434–440.
+13. Popescu, B., Szasz, L., Hann, H., Schuster, A. (red.) (1977). *Harta geologică a Republicii Socialiste România, scara 1:50.000, foaia 126b Călimănești (L-35-97-B).* Institutul de Geologie și Geofizică, București. (scanare furnizată de beneficiar; nu este inclusă în repository)
