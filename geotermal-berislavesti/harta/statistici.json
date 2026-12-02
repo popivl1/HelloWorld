@@ -1,0 +1,92 @@
+{
+  "suprafata_comuna_km2": 66.6,
+  "altitudine_m": [
+    343,
+    680,
+    1286
+  ],
+  "distanta_foraje_km": [
+    4.9,
+    13.2
+  ],
+  "clase_adanc_km2": {
+    "Foarte scăzută": 20.1,
+    "Scăzută": 26.9,
+    "Moderată": 19.6,
+    "Moderat–ridicată": 0.0
+  },
+  "clase_mica_adanc_km2": {
+    "lunca_terasa": 1.1,
+    "versant_moderat": 50.7,
+    "panta_abrupta": 14.9
+  },
+  "temperatura_estimata_C": {
+    "1000 m": [
+      38,
+      45
+    ],
+    "2000 m": [
+      66,
+      80
+    ],
+    "3000 m": [
+      94,
+      115
+    ],
+    "3500 m": [
+      108,
+      132
+    ]
+  },
+  "sate": {
+    "Dângești": {
+      "dist_km": 7.0,
+      "indice": 0.31,
+      "clasa": "Moderată",
+      "domeniu": "depresiune",
+      "alt_m": 585
+    },
+    "Rădăcinești": {
+      "dist_km": 8.2,
+      "indice": 0.25,
+      "clasa": "Moderată",
+      "domeniu": "depresiune",
+      "alt_m": 486
+    },
+    "Scăueni": {
+      "dist_km": 8.8,
+      "indice": 0.23,
+      "clasa": "Scăzută",
+      "domeniu": "depresiune",
+      "alt_m": 465
+    },
+    "Stoenești": {
+      "dist_km": 6.9,
+      "indice": 0.32,
+      "clasa": "Moderată",
+      "domeniu": "depresiune",
+      "alt_m": 391
+    },
+    "Brădișor": {
+      "dist_km": 6.5,
+      "indice": 0.34,
+      "clasa": "Moderată",
+      "domeniu": "depresiune",
+      "alt_m": 433
+    },
+    "Robaia": {
+      "dist_km": 11.0,
+      "indice": 0.16,
+      "clasa": "Scăzută",
+      "domeniu": "depresiune",
+      "alt_m": 604
+    },
+    "Berislăvești": {
+      "dist_km": 7.5,
+      "indice": 0.29,
+      "clasa": "Moderată",
+      "domeniu": "depresiune",
+      "alt_m": 496
+    }
+  }
+}
