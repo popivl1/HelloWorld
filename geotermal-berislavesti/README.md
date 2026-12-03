@@ -12,7 +12,8 @@
 4. **Potențial de mică adâncime (pompe de căldură):** este **disponibil practic peste tot** în comună. Pe aproximativ 50 km², adică pe versanții moderați și în vetrele satelor, se pot folosi sonde verticale. Pe lunca Coiștei / a Sălătrucelului (circa 1 km²) se pot folosi și sisteme deschise pe apa freatică. Aceasta este **opțiunea realistă pe termen scurt** pentru clădiri publice și locuințe.
 5. **Imaginile satelitare** (Sentinel-2, 7 indici spectrali, plus lineamente extrase din DEM) **nu arată nicio anomalie de suprafață clară** legată de ape termale. Comuna este acoperită aproape în totalitate de vegetație: 88% din suprafață are NDVI de vară peste 0,6. Lineamentele au două direcții dominante, **NV–SE (130–140°)** și NE–SV, aceleași cu direcțiile structurale carpatice. Densitatea lor este mai mare în centrul și estul comunei.
 6. **Analiza termală Landsat 8:** am folosit 4 scene de iarnă și 3 de vară. Nu am găsit o anomalie termală de suprafață regională. Apare un singur punct candidat în comună, de **0,5 ha, la nord de Dângești** (45,306° N, 24,433° E, 639 m), care trebuie verificat în teren. Nici zăcământul dovedit de la Călimănești nu are semnătură termală la suprafață, deci metoda are sensibilitate redusă pentru rezervoare de adâncime.
-7. **Izvoare:** harta geologică marchează **3 izvoare termale și 7 minerale** (sulfuroase, clorurate sodice), toate pe Valea Oltului între Cozia și Călimănești, la contactul Senonian–Eocen. **Niciunul nu se află în comună.**
+7. **Izvoare:** harta geologică marchează **3 izvoare termale și 7 minerale** (sulfuroase, clorurate sodice), toate pe Valea Oltului între Cozia și Călimănești, la contactul Senonian–Eocen. **Niciunul nu se află în comună.** Localnicii semnalează însă **câteva izvoare sulfuroase în zona Dângești–Rădăcinești** (informație de la beneficiar, fără coordonate exacte). Zona se află chiar pe cele două falii marcate pe foaia 126b, pe banda de Senonian și Eocen, adică în aceeași poziție geologică precum izvoarele sulfuroase de la Căciulata. Candidata Landsat de la nord de Dângești este în aceeași zonă.
+8. **Temperatura suprafeței noaptea (Sentinel-3, 1 km, 83 de nopți):** singura anomalie caldă persistentă din zonă este cea a **zăcământului Cozia–Căciulata–Călimănești** (z ≈ 0,7–1,2 la foraje). Ea se prelungește spre est până în **colțul de NV al comunei** (celula 24,405° E, 45,295° N, z 1,31 iarna și 1,23 primăvara–toamna). Rezultatul este **consecvent între anotimpuri** (corelație 0,91 între compozitele de iarnă și de primăvară–toamnă). Satele ies neutre sau mai reci decât media. Semnalul de pe Olt poate fi parțial produs de râu, de oraș și de apa geotermală deversată în Olt, deci nu este o dovadă independentă de flux termic ridicat; arată totuși că **zona Dângești–NV comună este cea mai „caldă” parte a comunei**, în continuarea structurii productive.
 
 ## Rezultate pe sate (panoul B)
 
@@ -80,9 +81,34 @@ Lineamentele au fost extrase automat din DEM-ul Copernicus de 30 m: umbriri sub 
 
 **Limitări:** LST fără corecție atmosferică (eroare absolută de ±2–3 °C; contrastele din aceeași scenă rămân utilizabile); scene de zi (Landsat nu achiziționează sistematic noaptea aici); numai 4 scene de iarnă valide; arhiva Collection 1 se oprește la sfârșitul lui 2021.
 
+### Temperatura suprafeței noaptea (Sentinel-3 SLSTR, 1 km)
+
+![Sentinel-3 noapte, iarnă](harta/sentinel3_noapte_berislavesti.png)
+
+Am folosit produsul **Sentinel-3 SLSTR L2 LST** (ESA/EUMETSAT) din arhiva publică MEEO pe AWS: nopți de iarnă (dec.–feb., 2018–2023) și, ca test de consecvență, nopți de primăvară–toamnă (mar., oct., nov., 2018–2024). Noaptea dispare efectul soarelui, iar iarna contrastul dintre sol și o eventuală sursă caldă este maxim.
+
+- **Selecție:** am păstrat doar pixelii de uscat fără nori, zăpadă, zi sau crepuscul și nopțile cu cel puțin 70% din comună acoperită. Au rămas **27 de nopți de iarnă** (din 331 de granule) și **56 de primăvară–toamnă** (din 408).
+- **Corecție:** pentru fiecare noapte am scos prin regresie efectul altitudinii, al poziției în relief (TPI, pentru inversiunile termice din văi) și al fracțiunii de apă din pixel, apoi am standardizat reziduul (z). Am calculat media pe nopți, frecvența nopților cu z>1,5 și persistența (media împărțită la eroarea ei standard).
+
+| Indicator | Iarnă (27 nopți) | Primăvară–toamnă (56 nopți) |
+|---|---|---|
+| z mediu în comună | 0,25 | 0,11 |
+| z maxim în comună (24,405° E, 45,295° N) | 1,31 | 1,23 |
+| celule de 1 km din comună cu z>0,5 | 37 din 106 | 31 din 106 |
+| foraje 1006 / 1008 / 1009 (z) | 0,88 / 0,91 / 0,85 | 1,21 / 1,10 / 0,68 |
+| Dângești / Rădăcinești (z) | 0,07 / 0,06 | −0,39 / −0,39 |
+| Stoenești–Brădișor (z) | −0,42 | −0,89 |
+
+**Interpretare:** anomalia caldă de la Cozia–Căciulata–Călimănești este stabilă în ambele anotimpuri (corelația celor două compozite pe toată zona este 0,91) și pătrunde în colțul de NV al comunei, pe direcția faliilor de pe foaia 126b. Dângești și Rădăcinești sunt neutre iarna și ușor reci primăvara–toamna, deci izvoarele sulfuroase semnalate acolo nu produc un semnal termal vizibil la 1 km (lucru de așteptat pentru câteva izvoare mici).
+
+**Limitări:** pixel de 1 km (un pixel acoperă mai multe tipuri de teren); Oltul, lacurile de acumulare și orașul Călimănești încălzesc suprafața noaptea; apa geotermală uzată (~30 °C) este deversată în Olt; regresia explică puțin din variație (R² ≈ 0,1–0,35), deci rămân efecte de relief necorectate. Anomalia trebuie citită ca **indiciu**, nu ca măsurătoare de flux termic.
+
+Compozitul de primăvară–toamnă: [`harta/sentinel3_noapte_tp_berislavesti.png`](harta/sentinel3_noapte_tp_berislavesti.png).
+
 ### Ce nu am putut folosi
 
 - **Landsat 9 / Collection 2 și scene de noapte, ASTER, ECOSTRESS:** nu au fost accesibile din mediul de lucru folosit. Scenele de noapte din iarnă ar fi cele mai sensibile la anomalii geotermale. Merită comandate de la USGS pentru zona Dângești și lineamentele NV–SE.
+- **MODIS LST, ECOSTRESS, baze de date de flux termic (IHFC/GFZ), PANGAEA, Zenodo:** nu au fost accesibile din mediul de lucru (acces blocat). Fluxul termic regional rămâne preluat din literatură.
 - **InSAR Sentinel-1:** ar fi util pentru cartarea alunecărilor active, înainte de amplasarea oricărui foraj.
 
 ## Date de referință din literatură (Valea Oltului)
@@ -136,21 +162,22 @@ Toți parametrii sunt definiți la începutul scriptului [`scripturi/genereaza_h
 ## Incertitudini și limitări (de citit înainte de orice decizie)
 
 - **Pozițiile forajelor 1006, 1008 și 1009 sunt aproximative (±1–1,5 km).** Sursele dau doar descrieri („pe dreapta Oltului”, „la 1,2 km de oraș”), nu coordonate.
-- **Harta geologică a fost digitizată automat**, pe baza culorilor. Limitele pot avea erori locale de 50–200 m, iar câteva parcele mici pot fi clasificate greșit (de exemplu Cuaternarul de pe Olt). Faliile de pe hartă nu au fost digitizate.
+- **Harta geologică a fost digitizată automat**, pe baza culorilor. Limitele pot avea erori locale de 50–200 m, iar câteva parcele mici pot fi clasificate greșit (de exemplu Cuaternarul de pe Olt). Două falii au fost digitizate manual de pe foaia 126b (`date/falii_harta_geologica.geojson`, precizie ±200 m); restul faliilor mici nu.
 - **Adâncimea Senonianului este o extrapolare** dintr-o singură secțiune, presupunând un monoclin cu cădere constantă. În realitate, căderea variază (15–35°), iar spre sud stratele se aplatizează. Grosimea Senonianului poate varia și ea: la Căciulata, unde Senonianul este la zi, forajele au atins totuși >3 km, deci acolo succesiunea senoniană și/sau fundamentul fisurat productiv sunt mai groase sau mai adânci decât arată modelul. Pentru adâncimi este nevoie de profile seismice (Petrom/ANRM) sau de un foraj de explorare.
 - Pe aceeași bază, modelul **subestimează** potențialul din zona forajelor de pe Olt, unde Senonianul aflorează. Clasa „foarte scăzută” de acolo nu contrazice zăcământul dovedit: ea descrie doar poziția rezervorului în modelul simplificat.
 - Indicele este **relativ**: arată unde este *mai probabil* să existe o resursă, nu *dacă* există. O clasă „moderată” nu înseamnă că un foraj va avea succes.
 - Gradientul de 3 °C/100 m este considerat constant. Variațiile locale (±0,5 °C/100 m) schimbă temperatura la 3 km cu ±15 °C.
 - Unele detalii despre izvoare și foraje (de exemplu forajele 1004 și 1007) apar numai în partea din [4] pe care nu am putut-o citi integral, așa că nu le-am folosit.
-- Izvoarele provin din harta geologică (1977) și pot fi incomplete. Niciunul nu se află în comună.
+- Izvoarele provin din harta geologică (1977) și pot fi incomplete. Niciunul nu se află în comună. Izvoarele sulfuroase de la Dângești–Rădăcinești sunt semnalate de beneficiar; pe hartă sunt reprezentate doar ca zonă aproximativă (`date/izvoare_sulfuroase_raportate.geojson`).
 - Un foraj de aproximativ 3 km costă de ordinul milioanelor de euro și are risc geologic ridicat. Apa ar fi mineralizată și ar conține metan, la fel ca la Călimănești.
 
 ## Pași recomandați
 
-1. Obținerea de la **ANRM / IGR** a datelor despre forajele 1004–1009 și despre eventualele foraje de petrol și gaze din zonă: coordonate, carotaj, temperaturi.
-2. Obținerea **profilelor seismice** și a carotajelor din Depresiunea Getică (ANRM / OMV Petrom) pe direcția Sălătrucel–Berislăvești–Robaia, pentru adâncimea reală a Senonianului.
-3. Studiu **geofizic** (magnetotelurică și/sau gravimetrie) pe aceeași direcție. Ținta prioritară este zona Berislăvești–Scăueni (acoperișul Senonianului estimat la 2,4–2,8 km), evitând alunecările de teren.
-4. Pe termen scurt: **studii de fezabilitate pentru pompe de căldură** cu sonde verticale (cu test de răspuns termic, TRT) pentru clădirile publice din Berislăvești, Brădișor și Stoenești.
+1. **Cartarea izvoarelor sulfuroase de la Dângești–Rădăcinești:** coordonate GPS, temperatura apei (iarna și vara), debit, conductivitate și o analiză chimică simplă (H₂S, Cl⁻, Na⁺, mineralizare totală). O temperatură peste media anuală a aerului (~10 °C) sau o compoziție clorurat-sodică asemănătoare cu cea de la Căciulata ar indica circulație din Senonian pe falii.
+2. Obținerea de la **ANRM / IGR** a datelor despre forajele 1004–1009 și despre eventualele foraje de petrol și gaze din zonă: coordonate, carotaj, temperaturi.
+3. Obținerea **profilelor seismice** și a carotajelor din Depresiunea Getică (ANRM / OMV Petrom) pe direcția Sălătrucel–Berislăvești–Robaia, pentru adâncimea reală a Senonianului.
+4. Studiu **geofizic** (magnetotelurică și/sau gravimetrie) pe aceeași direcție. Ținta prioritară este zona Berislăvești–Scăueni (acoperișul Senonianului estimat la 2,4–2,8 km), evitând alunecările de teren.
+5. Pe termen scurt: **studii de fezabilitate pentru pompe de căldură** cu sonde verticale (cu test de răspuns termic, TRT) pentru clădirile publice din Berislăvești, Brădișor și Stoenești.
 
 ## Fișiere
 
@@ -171,6 +198,13 @@ Toți parametrii sunt definiți la începutul scriptului [`scripturi/genereaza_h
 | `harta/statistici_landsat.json`, `date/scene_landsat.json`, `date/anomalii_termale.geojson` | statistici, scene și anomalii termale |
 | `scripturi/landsat_termal.py` | analiza termală Landsat (rulați după `indici_satelitari.py`) |
 | `scripturi/indici_satelitari.py` | descarcă scenele Sentinel-2 și calculează indicii și lineamentele (rulați-l înaintea `genereaza_harta.py`) |
+| `harta/sentinel3_noapte_berislavesti.png`, `harta/sentinel3_noapte_tp_berislavesti.png` | temperatura suprafeței noaptea (iarnă; primăvară–toamnă): reziduu, frecvență, persistență |
+| `harta/statistici_sentinel3.json`, `harta/statistici_sentinel3_tp.json` | statistici pe nopți, sate și foraje |
+| `date/s3_reziduu_noapte.tif`, `date/s3_reziduu_noapte_tp.tif` | rasterele reziduului mediu și ale frecvenței (WGS84, 0,01°) |
+| `date/scene_sentinel3.json`, `date/scene_sentinel3_toamna_primavara.json` | granulele Sentinel-3 analizate |
+| `scripturi/sentinel3_noapte.py` | analiza Sentinel-3 (rulați după `indici_satelitari.py`) |
+| `date/falii_harta_geologica.geojson` | faliile principale digitizate de pe foaia 126b |
+| `date/izvoare_sulfuroase_raportate.geojson` | zona izvoarelor sulfuroase semnalate la Dângești–Rădăcinești (aproximativă) |
 | `date/foraje_referinta.geojson` | forajele de referință (poziții aproximative) și parametrii lor |
 | `date/limita_comuna_berislavesti.geojson` | limita comunei |
 | `date/localitati.geojson`, `date/hidrografie.geojson`, `date/izvoare_osm.geojson` | date de context |
@@ -191,3 +225,4 @@ Toți parametrii sunt definiți la începutul scriptului [`scripturi/genereaza_h
 11. Landsat 8 OLI/TIRS Collection 1 Level-1, USGS/NASA, prin Google Cloud Public Datasets. https://cloud.google.com/storage/docs/public-datasets/landsat
 12. Sobrino, J.A., Jiménez-Muñoz, J.C., Paolini, L. (2004). *Land surface temperature retrieval from LANDSAT TM 5.* Remote Sensing of Environment 90, 434–440.
 13. Popescu, B., Szasz, L., Hann, H., Schuster, A. (red.) (1977). *Harta geologică a Republicii Socialiste România, scara 1:50.000, foaia 126b Călimănești (L-35-97-B).* Institutul de Geologie și Geofizică, București. (scanare furnizată de beneficiar; nu este inclusă în repository)
+14. Copernicus Sentinel-3 SLSTR Level-2 LST (ESA/EUMETSAT), prin arhiva publică MEEO pe AWS (`s3://meeo-s3`). https://registry.opendata.aws/

@@ -1,0 +1,83 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"nume": "Falia Dângești–Brădișor (contact Eocen / Oligocen–Miocen)",
+"sursa": "Harta geologică 1:50.000, foaia 126b (IGG 1977), digitizare manuală",
+"precizie": "±100–200 m"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+24.41599,
+45.31498
+],
+[
+24.4203,
+45.30596
+],
+[
+24.42412,
+45.29845
+],
+[
+24.42689,
+45.29094
+],
+[
+24.42931,
+45.28393
+],
+[
+24.43279,
+45.27693
+],
+[
+24.43556,
+45.27092
+],
+[
+24.43799,
+45.26542
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"nume": "Falia de la est de Rădăcinești (NNE–SSV)",
+"sursa": "Harta geologică 1:50.000, foaia 126b (IGG 1977), digitizare manuală",
+"precizie": "±100–200 m"
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+24.47229,
+45.3144
+],
+[
+24.4684,
+45.3084
+],
+[
+24.46521,
+45.3034
+],
+[
+24.46097,
+45.2984
+],
+[
+24.45884,
+45.2944
+]
+]
+}
+}
+]
+}

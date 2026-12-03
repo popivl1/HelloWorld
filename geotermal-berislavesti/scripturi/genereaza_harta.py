@@ -226,11 +226,26 @@ def main():
         x, y = f["geometry"]["coordinates"]
         ax.plot(x, y, "o", ms=9, mfc="none", mec="#ff00ff", mew=2, zorder=6)
     springs_geo(ax)
+    for f in (load("falii_harta_geologica.geojson") if os.path.exists(os.path.join(DATE, "falii_harta_geologica.geojson")) else []):
+        ax.plot(*zip(*f["geometry"]["coordinates"]), color="black", lw=1.8, ls=(0, (5, 2)), zorder=5)
+    for f in (load("izvoare_sulfuroase_raportate.geojson") if os.path.exists(os.path.join(DATE, "izvoare_sulfuroase_raportate.geojson")) else []):
+        ax.fill(*shape(f["geometry"]).exterior.xy, fc="none", ec="#0b6e4f", hatch="xxx", lw=1.5, zorder=5)
+    s3p = os.path.join(DATE, "s3_reziduu_noapte.tif")
+    if os.path.exists(s3p):
+        with rasterio.open(s3p) as r3:
+            z3 = r3.read(1); b3 = r3.bounds
+        xs = np.linspace(b3.left, b3.right, z3.shape[1] + 1)[:-1] + 0.005
+        ys = np.linspace(b3.top, b3.bottom, z3.shape[0] + 1)[:-1] - 0.005
+        ax.contour(xs, ys, ndimage.gaussian_filter(np.nan_to_num(z3), 0.7), levels=[0.75], colors="#ff7f00",
+                   linewidths=1.6, zorder=5)
     h = [Patch(fc=cmap(i), ec="k", alpha=0.6, label=labels[i]) for i in range(4)]
     h += [Line2D([], [], color="#3b0060", label="Adâncimea acoperișului Senonianului (km sub teren)"),
           Line2D([], [], color="#5a0070", lw=0.8, label="Lineamente >0,9 km (DEM)"),
           Line2D([], [], marker="o", ls="", ms=8, mfc="none", mec="#ff00ff", mew=2, label="Anomalie termală candidată Landsat"),
-          Line2D([], [], marker="o", ls="", mfc="#8b0000", mec="w", ms=7, label="Izvoare termale / minerale"),
+          Line2D([], [], marker="o", ls="", mfc="#8b0000", mec="w", ms=7, label="Izvoare termale / minerale (harta 1977)"),
+          Patch(fc="none", ec="#0b6e4f", hatch="xxx", label="Izvoare sulfuroase raportate local (aprox.)"),
+          Line2D([], [], color="black", lw=1.8, ls=(0, (5, 2)), label="Falii (harta geologică 126b)"),
+          Line2D([], [], color="#ff7f00", lw=1.6, label="Anomalie caldă de noapte, Sentinel-3 (z>0,75)"),
           Line2D([], [], marker="*", ls="", ms=12, mfc="yellow", mec="k", label="Foraje 92–95 °C, >3000 m")]
     ax.legend(handles=h, loc="lower right", fontsize=7.2, framealpha=0.92)
 
