@@ -1,0 +1,646 @@
+{
+ "nopti": [
+  {
+   "granula": "S3A_SL_2_LST____20181003T194728_20181003T195028_20210119T051108_0180_036_242_0720_LR1_R_NT_004.SEN3",
+   "data": "20181003T194728",
+   "acoperire_comuna": 0.79,
+   "lst_mediana_comuna_C": 6.3,
+   "gradient_alt_C_km": -2.73,
+   "coef_tpi": 0.11,
+   "coef_apa": 9.51,
+   "r2": 0.28
+  },
+  {
+   "granula": "S3B_SL_2_LST____20181003T194656_20181003T194956_20200818T143437_0179_013_242_0720_LR1_R_NT_004.SEN3",
+   "data": "20181003T194656",
+   "acoperire_comuna": 0.78,
+   "lst_mediana_comuna_C": 6.3,
+   "gradient_alt_C_km": -2.71,
+   "coef_tpi": 0.11,
+   "coef_apa": 8.3,
+   "r2": 0.28
+  },
+  {
+   "granula": "S3A_SL_2_LST____20181007T194344_20181007T194644_20210119T053033_0179_036_299_0720_LR1_R_NT_004.SEN3",
+   "data": "20181007T194344",
+   "acoperire_comuna": 0.79,
+   "lst_mediana_comuna_C": 8.5,
+   "gradient_alt_C_km": -2.28,
+   "coef_tpi": 0.32,
+   "coef_apa": 4.56,
+   "r2": 0.18
+  },
+  {
+   "granula": "S3B_SL_2_LST____20181007T194312_20181007T194612_20200818T152052_0179_013_299_0720_LR1_R_NT_004.SEN3",
+   "data": "20181007T194312",
+   "acoperire_comuna": 0.78,
+   "lst_mediana_comuna_C": 8.6,
+   "gradient_alt_C_km": -2.21,
+   "coef_tpi": 0.29,
+   "coef_apa": 2.29,
+   "r2": 0.16
+  },
+  {
+   "granula": "S3A_SL_2_LST____20181011T194000_20181011T194300_20210119T054938_0179_036_356_0720_LR1_R_NT_004.SEN3",
+   "data": "20181011T194000",
+   "acoperire_comuna": 0.76,
+   "lst_mediana_comuna_C": 9.3,
+   "gradient_alt_C_km": -3.23,
+   "coef_tpi": 0.3,
+   "coef_apa": 4.64,
+   "r2": 0.35
+  },
+  {
+   "granula": "S3B_SL_2_LST____20181011T193928_20181011T194228_20200818T160602_0179_013_356_0720_LR1_R_NT_004.SEN3",
+   "data": "20181011T193928",
+   "acoperire_comuna": 0.76,
+   "lst_mediana_comuna_C": 9.3,
+   "gradient_alt_C_km": -3.03,
+   "coef_tpi": 0.28,
+   "coef_apa": 4.78,
+   "r2": 0.32
+  },
+  {
+   "granula": "S3A_SL_2_LST____20181014T200226_20181014T200526_20210119T060407_0179_037_014_0720_LR1_R_NT_004.SEN3",
+   "data": "20181014T200226",
+   "acoperire_comuna": 0.73,
+   "lst_mediana_comuna_C": 7.2,
+   "gradient_alt_C_km": -1.78,
+   "coef_tpi": 0.39,
+   "coef_apa": -0.52,
+   "r2": 0.08
+  },
+  {
+   "granula": "S3A_SL_2_LST____20181018T195842_20181018T200142_20210119T062401_0179_037_071_0720_LR1_R_NT_004.SEN3",
+   "data": "20181018T195842",
+   "acoperire_comuna": 0.73,
+   "lst_mediana_comuna_C": 10.7,
+   "gradient_alt_C_km": -1.81,
+   "coef_tpi": 0.35,
+   "coef_apa": 15.54,
+   "r2": 0.12
+  },
+  {
+   "granula": "S3B_SL_2_LST____20181018T195723_20181018T200023_20200822T235752_0179_015_071_0720_LR1_R_NT_004.SEN3",
+   "data": "20181018T195723",
+   "acoperire_comuna": 0.74,
+   "lst_mediana_comuna_C": 10.7,
+   "gradient_alt_C_km": -1.99,
+   "coef_tpi": 0.3,
+   "coef_apa": 11.69,
+   "r2": 0.13
+  },
+  {
+   "granula": "S3A_SL_2_LST____20181026T195113_20181026T195413_20210119T070330_0179_037_185_0720_LR1_R_NT_004.SEN3",
+   "data": "20181026T195113",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 6.5,
+   "gradient_alt_C_km": -3.33,
+   "coef_tpi": 0.47,
+   "coef_apa": 0.92,
+   "r2": 0.31
+  },
+  {
+   "granula": "S3B_SL_2_LST____20181106T194515_20181106T194815_20200818T194137_0180_016_342_0720_LR1_R_NT_004.SEN3",
+   "data": "20181106T194515",
+   "acoperire_comuna": 0.78,
+   "lst_mediana_comuna_C": 2.7,
+   "gradient_alt_C_km": -0.41,
+   "coef_tpi": 0.02,
+   "coef_apa": -0.76,
+   "r2": 0.11
+  },
+  {
+   "granula": "S3A_SL_2_LST____20181107T193959_20181107T194259_20210119T080226_0179_037_356_0720_LR1_R_NT_004.SEN3",
+   "data": "20181107T193959",
+   "acoperire_comuna": 0.77,
+   "lst_mediana_comuna_C": 1.8,
+   "gradient_alt_C_km": 0.44,
+   "coef_tpi": -0.07,
+   "coef_apa": 9.08,
+   "r2": 0.08
+  },
+  {
+   "granula": "S3B_SL_2_LST____20181113T195439_20181113T195739_20200818T203749_0179_017_057_0720_LR1_R_NT_004.SEN3",
+   "data": "20181113T195439",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 0.8,
+   "gradient_alt_C_km": -0.21,
+   "coef_tpi": -0.01,
+   "coef_apa": 2.91,
+   "r2": 0.04
+  },
+  {
+   "granula": "S3A_SL_2_LST____20201013T193621_20201013T193921_20201015T024808_0179_064_028_0720_LN2_O_NT_004.SEN3",
+   "data": "20201013T193621",
+   "acoperire_comuna": 0.73,
+   "lst_mediana_comuna_C": 2.6,
+   "gradient_alt_C_km": -3.43,
+   "coef_tpi": -0.11,
+   "coef_apa": 29.57,
+   "r2": 0.6
+  },
+  {
+   "granula": "S3A_SL_2_LST____20210301T193236_20210301T193536_20210303T054109_0179_069_085_0720_LN2_O_NT_004.SEN3",
+   "data": "20210301T193236",
+   "acoperire_comuna": 0.73,
+   "lst_mediana_comuna_C": -1.0,
+   "gradient_alt_C_km": -5.45,
+   "coef_tpi": 0.33,
+   "coef_apa": -0.63,
+   "r2": 0.6
+  },
+  {
+   "granula": "S3A_SL_2_LST____20210304T195503_20210304T195803_20210306T062655_0179_069_128_0720_LN2_O_NT_004.SEN3",
+   "data": "20210304T195503",
+   "acoperire_comuna": 0.76,
+   "lst_mediana_comuna_C": 2.0,
+   "gradient_alt_C_km": -0.4,
+   "coef_tpi": 0.21,
+   "coef_apa": -1.4,
+   "r2": 0.02
+  },
+  {
+   "granula": "S3B_SL_2_LST____20210307T193804_20210307T194104_20210309T054119_0179_050_028_0720_LN2_O_NT_004.SEN3",
+   "data": "20210307T193804",
+   "acoperire_comuna": 0.77,
+   "lst_mediana_comuna_C": -3.5,
+   "gradient_alt_C_km": -2.35,
+   "coef_tpi": -0.02,
+   "coef_apa": 10.89,
+   "r2": 0.31
+  },
+  {
+   "granula": "S3A_SL_2_LST____20210324T193620_20210324T193920_20210326T033435_0179_070_028_0720_LN2_O_NT_004.SEN3",
+   "data": "20210324T193620",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": -3.8,
+   "gradient_alt_C_km": -8.41,
+   "coef_tpi": 0.4,
+   "coef_apa": 15.7,
+   "r2": 0.79
+  },
+  {
+   "granula": "S3B_SL_2_LST____20210326T194533_20210326T194833_20210328T052435_0180_050_299_0720_LN2_O_NT_004.SEN3",
+   "data": "20210326T194533",
+   "acoperire_comuna": 0.79,
+   "lst_mediana_comuna_C": 0.9,
+   "gradient_alt_C_km": -3.84,
+   "coef_tpi": 0.23,
+   "coef_apa": -2.11,
+   "r2": 0.52
+  },
+  {
+   "granula": "S3B_SL_2_LST____20210330T194148_20210330T194448_20210401T065241_0180_050_356_0720_LN2_O_NT_004.SEN3",
+   "data": "20210330T194148",
+   "acoperire_comuna": 0.77,
+   "lst_mediana_comuna_C": 3.5,
+   "gradient_alt_C_km": -4.67,
+   "coef_tpi": 0.22,
+   "coef_apa": 2.71,
+   "r2": 0.63
+  },
+  {
+   "granula": "S3A_SL_2_LST____20211002T195852_20211002T200152_20211004T101345_0179_077_071_0720_LN2_O_NT_004.SEN3",
+   "data": "20211002T195852",
+   "acoperire_comuna": 0.73,
+   "lst_mediana_comuna_C": 6.4,
+   "gradient_alt_C_km": -3.53,
+   "coef_tpi": 0.33,
+   "coef_apa": 5.87,
+   "r2": 0.4
+  },
+  {
+   "granula": "S3A_SL_2_LST____20211003T193241_20211003T193541_20211005T071738_0179_077_085_0720_LN2_O_NT_004.SEN3",
+   "data": "20211003T193241",
+   "acoperire_comuna": 0.76,
+   "lst_mediana_comuna_C": 6.9,
+   "gradient_alt_C_km": -3.71,
+   "coef_tpi": 0.33,
+   "coef_apa": 5.59,
+   "r2": 0.38
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211005T194155_20211005T194455_20211007T083355_0180_057_356_0720_LN2_O_NT_004.SEN3",
+   "data": "20211005T194155",
+   "acoperire_comuna": 0.79,
+   "lst_mediana_comuna_C": 6.3,
+   "gradient_alt_C_km": -4.3,
+   "coef_tpi": 0.35,
+   "coef_apa": 6.3,
+   "r2": 0.47
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211016T195650_20211016T195950_20211018T090130_0179_058_128_0720_LN2_O_NT_004.SEN3",
+   "data": "20211016T195650",
+   "acoperire_comuna": 0.72,
+   "lst_mediana_comuna_C": -9.6,
+   "gradient_alt_C_km": -2.63,
+   "coef_tpi": 0.29,
+   "coef_apa": -30.01,
+   "r2": 0.17
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211020T195305_20211020T195605_20211022T073947_0179_058_185_0720_LN2_O_NT_004.SEN3",
+   "data": "20211020T195305",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 6.8,
+   "gradient_alt_C_km": -0.89,
+   "coef_tpi": 0.28,
+   "coef_apa": 9.7,
+   "r2": 0.06
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211024T194922_20211024T195222_20211026T060825_0179_058_242_0720_LN2_O_NT_004.SEN3",
+   "data": "20211024T194922",
+   "acoperire_comuna": 0.78,
+   "lst_mediana_comuna_C": 2.9,
+   "gradient_alt_C_km": -4.02,
+   "coef_tpi": 0.35,
+   "coef_apa": -6.47,
+   "r2": 0.43
+  },
+  {
+   "granula": "S3A_SL_2_LST____20211026T193625_20211026T193925_20211028T055744_0179_078_028_0720_LN2_O_NT_004.SEN3",
+   "data": "20211026T193625",
+   "acoperire_comuna": 0.72,
+   "lst_mediana_comuna_C": 1.5,
+   "gradient_alt_C_km": -2.33,
+   "coef_tpi": 0.27,
+   "coef_apa": 10.05,
+   "r2": 0.24
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211101T194154_20211101T194454_20211103T091820_0179_058_356_0720_LN2_O_NT_004.SEN3",
+   "data": "20211101T194154",
+   "acoperire_comuna": 0.78,
+   "lst_mediana_comuna_C": 3.1,
+   "gradient_alt_C_km": -4.81,
+   "coef_tpi": 0.44,
+   "coef_apa": 7.46,
+   "r2": 0.57
+  },
+  {
+   "granula": "S3A_SL_2_LST____20211102T195506_20211102T195806_20211104T053623_0179_078_128_0720_LN2_O_NT_004.SEN3",
+   "data": "20211102T195506",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 4.5,
+   "gradient_alt_C_km": -2.36,
+   "coef_tpi": 0.25,
+   "coef_apa": -2.62,
+   "r2": 0.42
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211109T193426_20211109T193726_20211111T062754_0179_059_085_0720_LN2_O_NT_004.SEN3",
+   "data": "20211109T193426",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 1.0,
+   "gradient_alt_C_km": -5.61,
+   "coef_tpi": 0.4,
+   "coef_apa": -1.55,
+   "r2": 0.75
+  },
+  {
+   "granula": "S3A_SL_2_LST____20211110T194738_20211110T195038_20211112T054938_0179_078_242_0720_LN2_O_NT_004.SEN3",
+   "data": "20211110T194738",
+   "acoperire_comuna": 0.76,
+   "lst_mediana_comuna_C": 0.1,
+   "gradient_alt_C_km": -0.84,
+   "coef_tpi": 0.04,
+   "coef_apa": 19.68,
+   "r2": 0.14
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211116T195309_20211116T195609_20211118T042741_0179_059_185_0720_LN2_O_NT_004.SEN3",
+   "data": "20211116T195309",
+   "acoperire_comuna": 0.77,
+   "lst_mediana_comuna_C": -2.6,
+   "gradient_alt_C_km": -0.53,
+   "coef_tpi": -0.16,
+   "coef_apa": -20.78,
+   "r2": 0.09
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211120T194924_20211120T195224_20211122T143945_0179_059_242_0720_LN2_O_NT_004.SEN3",
+   "data": "20211120T194924",
+   "acoperire_comuna": 0.8,
+   "lst_mediana_comuna_C": 4.7,
+   "gradient_alt_C_km": -2.46,
+   "coef_tpi": 0.19,
+   "coef_apa": 26.58,
+   "r2": 0.19
+  },
+  {
+   "granula": "S3B_SL_2_LST____20211124T194540_20211124T194840_20211126T042241_0179_059_299_0720_LN2_O_NT_004.SEN3",
+   "data": "20211124T194540",
+   "acoperire_comuna": 0.77,
+   "lst_mediana_comuna_C": -4.1,
+   "gradient_alt_C_km": -0.95,
+   "coef_tpi": 0.06,
+   "coef_apa": -6.04,
+   "r2": 0.15
+  },
+  {
+   "granula": "S3B_SL_2_LST____20220324T193425_20220324T193725_20220326T051515_0179_064_085_0720_LN2_O_NT_004.SEN3",
+   "data": "20220324T193425",
+   "acoperire_comuna": 0.71,
+   "lst_mediana_comuna_C": 5.3,
+   "gradient_alt_C_km": -2.49,
+   "coef_tpi": 0.39,
+   "coef_apa": 10.06,
+   "r2": 0.1
+  },
+  {
+   "granula": "S3A_SL_2_LST____20220325T194741_20220325T195041_20220327T075621_0179_083_242_0720_LN2_O_NT_004.SEN3",
+   "data": "20220325T194741",
+   "acoperire_comuna": 0.76,
+   "lst_mediana_comuna_C": 1.2,
+   "gradient_alt_C_km": -1.67,
+   "coef_tpi": -0.03,
+   "coef_apa": 14.33,
+   "r2": 0.06
+  },
+  {
+   "granula": "S3A_SL_2_LST____20221016T193239_20221016T193539_20221018T050510_0179_091_085_0720_PS1_O_NT_004.SEN3",
+   "data": "20221016T193239",
+   "acoperire_comuna": 0.72,
+   "lst_mediana_comuna_C": 7.1,
+   "gradient_alt_C_km": -3.32,
+   "coef_tpi": 0.23,
+   "coef_apa": 6.55,
+   "r2": 0.45
+  },
+  {
+   "granula": "S3A_SL_2_LST____20221019T195506_20221019T195806_20221021T050526_0179_091_128_0720_PS1_O_NT_004.SEN3",
+   "data": "20221019T195506",
+   "acoperire_comuna": 0.76,
+   "lst_mediana_comuna_C": 10.0,
+   "gradient_alt_C_km": -5.36,
+   "coef_tpi": 0.41,
+   "coef_apa": -17.11,
+   "r2": 0.51
+  },
+  {
+   "granula": "S3A_SL_2_LST____20221023T195121_20221023T195421_20221025T052447_0179_091_185_0720_PS1_O_NT_004.SEN3",
+   "data": "20221023T195121",
+   "acoperire_comuna": 0.73,
+   "lst_mediana_comuna_C": 9.9,
+   "gradient_alt_C_km": -3.97,
+   "coef_tpi": 0.51,
+   "coef_apa": -2.12,
+   "r2": 0.32
+  },
+  {
+   "granula": "S3A_SL_2_LST____20221027T194736_20221027T195036_20221029T050258_0179_091_242_0720_PS1_O_NT_004.SEN3",
+   "data": "20221027T194736",
+   "acoperire_comuna": 0.81,
+   "lst_mediana_comuna_C": 9.1,
+   "gradient_alt_C_km": -2.77,
+   "coef_tpi": 0.43,
+   "coef_apa": -5.6,
+   "r2": 0.19
+  },
+  {
+   "granula": "S3B_SL_2_LST____20221029T195705_20221029T200005_20221030T125653_0179_072_128_0720_PS2_O_NT_004.SEN3",
+   "data": "20221029T195705",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 11.6,
+   "gradient_alt_C_km": -0.25,
+   "coef_tpi": 0.29,
+   "coef_apa": 0.85,
+   "r2": 0.03
+  },
+  {
+   "granula": "S3A_SL_2_LST____20221031T194351_20221031T194651_20221102T051052_0179_091_299_0720_PS1_O_NT_004.SEN3",
+   "data": "20221031T194351",
+   "acoperire_comuna": 0.79,
+   "lst_mediana_comuna_C": 11.8,
+   "gradient_alt_C_km": -1.52,
+   "coef_tpi": 0.41,
+   "coef_apa": -9.95,
+   "r2": 0.08
+  },
+  {
+   "granula": "S3A_SL_2_LST____20221108T193622_20221108T193922_20221110T044015_0179_092_028_0720_PS1_O_NT_004.SEN3",
+   "data": "20221108T193622",
+   "acoperire_comuna": 0.72,
+   "lst_mediana_comuna_C": 7.2,
+   "gradient_alt_C_km": -2.36,
+   "coef_tpi": 0.16,
+   "coef_apa": 7.59,
+   "r2": 0.29
+  },
+  {
+   "granula": "S3B_SL_2_LST____20221125T195705_20221125T200005_20221126T123925_0179_073_128_0720_PS2_O_NT_004.SEN3",
+   "data": "20221125T195705",
+   "acoperire_comuna": 0.74,
+   "lst_mediana_comuna_C": 0.6,
+   "gradient_alt_C_km": -4.2,
+   "coef_tpi": 0.1,
+   "coef_apa": 17.25,
+   "r2": 0.44
+  },
+  {
+   "granula": "S3B_SL_2_LST____20230313T195704_20230313T200004_20230314T124607_0179_077_128_0720_PS2_O_NT_004.SEN3",
+   "data": "20230313T195704",
+   "acoperire_comuna": 0.71,
+   "lst_mediana_comuna_C": 0.4,
+   "gradient_alt_C_km": -1.97,
+   "coef_tpi": 0.11,
+   "coef_apa": 19.52,
+   "r2": 0.23
+  },
+  {
+   "granula": "S3A_SL_2_LST____20230319T194009_20230319T194309_20230321T052432_0180_096_356_0720_PS1_O_NT_004.SEN3",
+   "data": "20230319T194009",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 3.5,
+   "gradient_alt_C_km": -1.12,
+   "coef_tpi": 0.2,
+   "coef_apa": 14.74,
+   "r2": 0.07
+  },
+  {
+   "granula": "S3B_SL_2_LST____20230325T194551_20230325T194851_20230326T121821_0179_077_299_0720_PS2_O_NT_004.SEN3",
+   "data": "20230325T194551",
+   "acoperire_comuna": 0.74,
+   "lst_mediana_comuna_C": 7.1,
+   "gradient_alt_C_km": -4.45,
+   "coef_tpi": 0.33,
+   "coef_apa": -22.6,
+   "r2": 0.57
+  },
+  {
+   "granula": "S3A_SL_2_LST____20230326T195853_20230326T200153_20230328T053023_0179_097_071_0720_PS1_O_NT_004.SEN3",
+   "data": "20230326T195853",
+   "acoperire_comuna": 0.71,
+   "lst_mediana_comuna_C": 4.5,
+   "gradient_alt_C_km": -3.95,
+   "coef_tpi": 0.44,
+   "coef_apa": -7.98,
+   "r2": 0.46
+  },
+  {
+   "granula": "S3B_SL_2_LST____20230329T194206_20230329T194506_20230330T123419_0179_077_356_0720_PS2_O_NT_004.SEN3",
+   "data": "20230329T194206",
+   "acoperire_comuna": 0.76,
+   "lst_mediana_comuna_C": -2.8,
+   "gradient_alt_C_km": -5.45,
+   "coef_tpi": 0.06,
+   "coef_apa": 6.44,
+   "r2": 0.7
+  },
+  {
+   "granula": "S3A_SL_2_LST____20231002T193235_20231002T193535_20231004T054255_0179_104_085_0720_PS1_O_NT_004.SEN3",
+   "data": "20231002T193235",
+   "acoperire_comuna": 0.73,
+   "lst_mediana_comuna_C": 10.0,
+   "gradient_alt_C_km": -5.11,
+   "coef_tpi": 0.45,
+   "coef_apa": -5.0,
+   "r2": 0.58
+  },
+  {
+   "granula": "S3B_SL_2_LST____20231011T200058_20231011T200358_20231012T124345_0179_085_071_0720_PS2_O_NT_004.SEN3",
+   "data": "20231011T200058",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 8.0,
+   "gradient_alt_C_km": -2.86,
+   "coef_tpi": 0.33,
+   "coef_apa": 2.58,
+   "r2": 0.33
+  },
+  {
+   "granula": "S3B_SL_2_LST____20231012T193447_20231012T193747_20231013T123112_0179_085_085_0720_PS2_O_NT_004.SEN3",
+   "data": "20231012T193447",
+   "acoperire_comuna": 0.72,
+   "lst_mediana_comuna_C": 10.8,
+   "gradient_alt_C_km": 0.26,
+   "coef_tpi": 0.29,
+   "coef_apa": -0.91,
+   "r2": 0.06
+  },
+  {
+   "granula": "S3A_SL_2_LST____20231013T194732_20231013T195032_20231015T053500_0179_104_242_0720_PS1_O_NT_004.SEN3",
+   "data": "20231013T194732",
+   "acoperire_comuna": 0.75,
+   "lst_mediana_comuna_C": 11.4,
+   "gradient_alt_C_km": -1.71,
+   "coef_tpi": 0.47,
+   "coef_apa": -4.08,
+   "r2": 0.12
+  },
+  {
+   "granula": "S3A_SL_2_LST____20231021T194004_20231021T194304_20231023T053201_0179_104_356_0720_PS1_O_NT_004.SEN3",
+   "data": "20231021T194004",
+   "acoperire_comuna": 0.74,
+   "lst_mediana_comuna_C": 15.0,
+   "gradient_alt_C_km": -1.15,
+   "coef_tpi": 0.79,
+   "coef_apa": -26.44,
+   "r2": 0.14
+  },
+  {
+   "granula": "S3B_SL_2_LST____20231023T194948_20231023T195248_20231024T120257_0180_085_242_0720_PS2_O_NT_004.SEN3",
+   "data": "20231023T194948",
+   "acoperire_comuna": 0.71,
+   "lst_mediana_comuna_C": 13.1,
+   "gradient_alt_C_km": -3.72,
+   "coef_tpi": 0.56,
+   "coef_apa": -20.26,
+   "r2": 0.29
+  },
+  {
+   "granula": "S3A_SL_2_LST____20241009T200234_20241009T200534_20241011T061257_0179_118_014_0720_PS1_O_NT_004.SEN3",
+   "data": "20241009T200234",
+   "acoperire_comuna": 0.71,
+   "lst_mediana_comuna_C": 11.6,
+   "gradient_alt_C_km": -0.92,
+   "coef_tpi": 0.1,
+   "coef_apa": 14.21,
+   "r2": 0.07
+  }
+ ],
+ "numar_nopti": 56,
+ "z_mediu_comuna": 0.11,
+ "z_max_comuna": 1.23,
+ "persistenta_max_comuna": 14.3,
+ "celule_comuna_z_gt_0_5": 31,
+ "celule_comuna_total": 106,
+ "puncte": {
+  "Brezoi": [
+   0.29,
+   0.06,
+   2.1
+  ],
+  "Dângești": [
+   -0.39,
+   0.0,
+   -3.7
+  ],
+  "Rădăcinești": [
+   -0.39,
+   0.02,
+   -4.0
+  ],
+  "Scăueni": [
+   -0.43,
+   0.02,
+   -3.7
+  ],
+  "Stoenești": [
+   -0.89,
+   0.0,
+   -10.7
+  ],
+  "Brădișor": [
+   -0.89,
+   0.0,
+   -10.7
+  ],
+  "Robaia": [
+   -0.29,
+   0.0,
+   -3.7
+  ],
+  "Berislăvești": [
+   -0.29,
+   0.0,
+   -3.4
+  ],
+  "Băile Olănești": [
+   0.31,
+   0.0,
+   4.1
+  ],
+  "Călimănești": [
+   0.04,
+   0.07,
+   0.3
+  ]
+ },
+ "foraje": {
+  "1006": [
+   1.21,
+   0.4,
+   8.0
+  ],
+  "1008": [
+   1.1,
+   0.34,
+   5.9
+  ],
+  "1009": [
+   0.68,
+   0.21,
+   4.2
+  ]
+ },
+ "celula_max_comuna": {
+  "lon": 24.405,
+  "lat": 45.295,
+  "z": 1.23,
+  "freq": 0.33,
+  "persist": 14.3
+ }
+}

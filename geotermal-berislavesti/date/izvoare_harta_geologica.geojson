@@ -1,0 +1,155 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"tip": "termal",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.29323,
+45.29093
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "termal",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.31817,
+45.25874
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "termal",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.31649,
+45.25829
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "mineral",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.32175,
+45.25963
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "mineral",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.33697,
+45.25926
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "mineral",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.32631,
+45.25833
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "mineral",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.35757,
+45.25429
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "mineral",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.337,
+45.24817
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "mineral",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.33818,
+45.24527
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"tip": "mineral",
+"sursa": "Harta geologică 1:50.000, foaia 126b Călimănești (IGG 1977)",
+"precizie": "±100–150 m (georeferențiere + simbol)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+24.27403,
+45.21765
+]
+}
+}
+]
+}

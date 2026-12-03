@@ -1,0 +1,13 @@
+{
+ "scene_vara": [
+  "2025/8/S2B_34TGR_20250830_0_L2A",
+  "2026/9/S2C_34TGR_20260909_0_L2A",
+  "2025/7/S2C_34TGR_20250726_0_L2A"
+ ],
+ "scene_fara_frunze": [
+  "2025/10/S2B_34TGR_20251029_1_L2A",
+  "2026/3/S2C_34TGR_20260313_0_L2A"
+ ],
+ "tile": "34TGR",
+ "sursa": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/34/T/GR/"
+}
